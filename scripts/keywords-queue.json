@@ -13,7 +13,9 @@
     "keyword": "飲食店 勤怠管理システム シフト管理",
     "industry": "飲食店",
     "condition": "シフト管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "restaurant-shift-kintai",
+    "completedAt": "2026-12-11T02:50:21.180Z"
   },
   {
     "id": "002",
@@ -728,7 +730,9 @@
       "king-of-time",
       "moneyforward-kintai"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "king-of-time-vs-moneyforward-kintai",
+    "completedAt": "2026-12-11T02:50:24.766Z"
   },
   {
     "id": "103",
@@ -826,7 +830,9 @@
     "keyword": "勤怠管理システム 選び方 中小企業",
     "topic": "選び方",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-system-selection-smb",
+    "completedAt": "2026-12-11T02:50:28.595Z"
   },
   {
     "id": "202",
