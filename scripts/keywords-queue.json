@@ -22,7 +22,9 @@
     "keyword": "飲食店 勤怠管理システム アルバイト勤怠",
     "industry": "飲食店",
     "condition": "アルバイト勤怠",
-    "status": "pending"
+    "status": "completed",
+    "slug": "restaurant-part-time-attendance",
+    "completedAt": "2026-12-11T23:18:31.112Z"
   },
   {
     "id": "003",
@@ -742,7 +744,9 @@
       "king-of-time",
       "freee-jinji"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "king-of-time-vs-freee-jinji",
+    "completedAt": "2026-12-11T23:18:35.273Z"
   },
   {
     "id": "104",
@@ -840,7 +844,9 @@
     "keyword": "タイムカード 勤怠管理システム 移行 手順",
     "topic": "タイムカードからの移行",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "timecard-kintai-system-migration",
+    "completedAt": "2026-12-11T23:18:39.558Z"
   },
   {
     "id": "203",
