@@ -10,7 +10,10 @@ import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import FaqList from "../../components/FaqList.astro";
 import SpecTable from "../../components/SpecTable.astro";
+import RelatedServices from "../../components/RelatedServices.astro";
 import {
+  getRelatedServices,
+  pickRelated,
   ARTICLE_TYPES,
   CONSULT_SERVICE_ID,
   formatDate,
@@ -41,6 +44,7 @@ const verdicts = v.verdicts.filter((x) => serviceMap.has(x.serviceId));
 const suitable = v.suitableFor.filter((x) => serviceMap.has(x.serviceId));
 // 比較する 2 社に一括比較・相談サービス自体が入っている記事では、相談バナーを重ねて出さない
 const consult = v.serviceIds.includes(CONSULT_SERVICE_ID) ? undefined : serviceMap.get(CONSULT_SERVICE_ID);
+const relatedServices = pickRelated(await getRelatedServices(), services.map((s) => `${s.category} ${s.summary ?? ""}`).join(" "));
 const isConsultPair = v.serviceIds.includes(CONSULT_SERVICE_ID);
 
 const relatedCompare = rankByServices(await getComparisons(), (c) => c.recommendedServiceIds, v.serviceIds, 4).map(
@@ -158,6 +162,7 @@ const site = (p: string) => new URL(p, Astro.site).toString();
     </section>
 
     {consult && <ConsultBanner service={consult} heading="2社で決めきれないときは、ほかのシステムもまとめて無料で比較" />}
+    <RelatedServices services={relatedServices} />
 
     <FaqList faqs={v.faqs} />
 

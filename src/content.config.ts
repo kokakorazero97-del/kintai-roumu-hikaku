@@ -36,6 +36,16 @@ const services = defineCollection({
     fallbackServiceId: z.string().optional(),
     /** 任意: 公式サイトの URL（アフィリエイトリンクも誘導先も無いとき、ボタンはここを案内する） */
     officialUrl: z.url().optional(),
+    /**
+     * system: 比較対象の勤怠管理・労務・給与計算システム（比較表・記事の推薦・自動生成の対象）
+     * related: 給与計算代行・会計ソフト・会社設立など、比較対象ではない関連サービス。
+     *          比較表や自動生成記事には入れず、relatedKeywords に合う記事の「関連サービス」枠にだけ出す
+     */
+    group: z.enum(["system", "related"]).default("system"),
+    /** related のサービスを出す記事の目印（記事のタイトル・キーワード・業種・テーマに含まれていれば表示） */
+    relatedKeywords: z.array(z.string()).default([]),
+    /** 任意: 実リンクのボタン文言（リンク先がサービス単体ではなくシリーズの公式サイトになる場合など） */
+    ctaLabel: z.string().optional(),
   }),
 });
 

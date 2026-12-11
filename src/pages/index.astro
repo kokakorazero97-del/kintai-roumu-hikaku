@@ -3,17 +3,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import ConsultBanner from "../components/ConsultBanner.astro";
 import ServiceCard from "../components/ServiceCard.astro";
 import ArticleCards from "../components/ArticleCards.astro";
+import RelatedServices from "../components/RelatedServices.astro";
 import {
   ARTICLE_TYPES,
   CONSULT_SERVICE_ID,
   SITE_NAME,
   getComparisons,
   getGuides,
-  getServices,
+  getRelatedServices,
+  getSystemServices,
   getVersus,
 } from "../lib/data";
 
-const services = await getServices();
+const services = await getSystemServices();
+const related = await getRelatedServices();
 const comparisons = await getComparisons();
 const consult = services.find((s) => s.id === CONSULT_SERVICE_ID);
 const serviceName = new Map(services.map((s) => [s.id, s.name]));
@@ -157,4 +160,10 @@ const industries = [...byIndustry.entries()].sort((a, b) => b[1].length - a[1].l
       }
     </ul>
   </section>
+
+  <RelatedServices
+    services={related}
+    heading="あわせて検討したい関連サービス"
+    lead="給与計算の外注、会計ソフト、会社設立、建設業の書類代行など、勤怠管理とあわせて検討されることの多いサービスです。"
+  />
 </BaseLayout>

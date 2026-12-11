@@ -9,7 +9,10 @@ import ArticleLinks from "../../components/ArticleLinks.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import FaqList from "../../components/FaqList.astro";
+import RelatedServices from "../../components/RelatedServices.astro";
 import {
+  getRelatedServices,
+  pickRelated,
   ARTICLE_TYPES,
   CONSULT_SERVICE_ID,
   formatDate,
@@ -37,6 +40,7 @@ const { article: g } = Astro.props;
 const serviceMap = await getServiceMap();
 const services = monetizedFirst(resolveServices(g.recommendedServiceIds, serviceMap));
 const consult = serviceMap.get(CONSULT_SERVICE_ID);
+const relatedServices = pickRelated(await getRelatedServices(), `${g.keyword ?? ""} ${g.title} ${g.topic}`);
 const reasonOf = (id: string) => g.serviceReasons.find((r) => r.serviceId === id)?.reason;
 
 const relatedCompare = rankByServices(await getComparisons(), (c) => c.recommendedServiceIds, g.recommendedServiceIds, 4).map(
@@ -138,6 +142,7 @@ const site = (p: string) => new URL(p, Astro.site).toString();
     </section>
 
     <ConsultBanner service={consult} heading="自社に合うシステムを、無料で相談してみませんか？" />
+    <RelatedServices services={relatedServices} />
 
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">このテーマと相性の良いシステム</h2>

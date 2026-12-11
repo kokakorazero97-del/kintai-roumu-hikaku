@@ -25,7 +25,7 @@ const target = isAffiliate ? service : fallback;
 const official = !target && service.officialUrl ? service.officialUrl : "";
 
 const text = isAffiliate
-  ? (label ?? `${service.name}の公式サイトを見る`)
+  ? (label ?? service.ctaLabel ?? `${service.name}の公式サイトを見る`)
   : fallback
     ? size === "sm"
       ? `${service.name}も含めて一括比較（無料）`

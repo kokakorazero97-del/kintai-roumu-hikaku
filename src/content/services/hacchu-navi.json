@@ -1,0 +1,43 @@
+{
+  "id": "hacchu-navi",
+  "name": "発注ナビ",
+  "category": "システム開発会社・IT製品を紹介するサービス（発注者は無料で相談可）",
+  "initialFee": "0円（無料で相談できる）",
+  "monthlyFee": "無料（開発費用は紹介された会社との見積もりで決まる）",
+  "freeTrial": "相談は無料",
+  "targetIndustries": [
+    "独自の業務システムを開発したい会社",
+    "IT製品の選定に迷っている会社"
+  ],
+  "features": [
+    "発注内容をヒアリングし、条件に合う開発会社やIT製品を紹介",
+    "業務システム・WEBシステム・AI・アプリ開発などに対応",
+    "最短1日で紹介（公式サイトの記載）"
+  ],
+  "pros": [
+    "発注先を無料で相談できる",
+    "IT知識がなくても相談できる",
+    "業務システムやAIなど幅広い案件に対応"
+  ],
+  "cons": [
+    "勤怠管理システムそのものではなく、開発会社やIT製品を探すサービス",
+    "開発の費用は紹介された会社との見積もりで決まる",
+    "既製のクラウドサービスで足りる場合は不要"
+  ],
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BINDE+B5VMVU+5LPO+5ZMCI",
+  "trackingPixelUrl": "https://www15.a8.net/0.gif?a8mat=4BINDE+B5VMVU+5LPO+5ZMCI",
+  "officialUrl": "https://hnavi.co.jp/",
+  "badgeText": "独自システムの開発先を探す",
+  "priority": 106,
+  "summary": "業務システムやAIツールなどの開発を外部に依頼したい会社向けに、条件に合うシステム開発会社やIT製品を紹介するサービス。発注先探しを無料で相談できます。",
+  "priceNote": "開発費用は紹介された会社との見積もりで決まる",
+  "group": "related",
+  "relatedKeywords": [
+    "システム開発",
+    "独自システム",
+    "カスタマイズ",
+    "開発会社",
+    "従業員100名以上"
+  ],
+  "priceCheckedAt": "2026-12-11"
+}

@@ -3,7 +3,10 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import SpecTable from "../../components/SpecTable.astro";
+import RelatedServices from "../../components/RelatedServices.astro";
 import {
+  getRelatedServices,
+  pickRelated,
   CONSULT_SERVICE_ID,
   formatDate,
   getComparisons,
@@ -25,6 +28,7 @@ const { comparison: c } = Astro.props;
 const serviceMap = await getServiceMap();
 const services = resolveServices(c.recommendedServiceIds, serviceMap);
 const consult = serviceMap.get(CONSULT_SERVICE_ID);
+const relatedServices = pickRelated(await getRelatedServices(), `${c.keyword ?? ""} ${c.title} ${c.targetIndustry}`);
 const reasonOf = (id: string) => c.serviceReasons.find((r) => r.serviceId === id)?.reason;
 
 const related = (await getComparisons())
@@ -172,6 +176,7 @@ const breadcrumbLd = {
     </section>
 
     <ConsultBanner service={consult} heading="自社に合う勤怠管理システムを、無料でまとめて比較しませんか？" />
+    <RelatedServices services={relatedServices} />
 
     {
       related.length > 0 && (

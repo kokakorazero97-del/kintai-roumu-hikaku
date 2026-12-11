@@ -18,6 +18,29 @@ export async function getServices(): Promise<Service[]> {
   return entries.map((e) => e.data).sort((a, b) => a.priority - b.priority);
 }
 
+/** 比較対象のシステム（比較表・サービス一覧・記事の推薦に使う） */
+export async function getSystemServices(): Promise<Service[]> {
+  return (await getServices()).filter((s) => s.group === "system");
+}
+
+/** 比較対象ではない関連サービス（給与計算代行・会計ソフト・会社設立など） */
+export async function getRelatedServices(): Promise<Service[]> {
+  return (await getServices()).filter((s) => s.group === "related");
+}
+
+/**
+ * 記事・ページの文脈（タイトル・キーワード・業種など）に合う関連サービスを選ぶ。
+ * relatedKeywords のどれかが文脈に含まれるものを、マッチしたキーワードの数が多い順（同数は表示順）に limit 件まで
+ */
+export function pickRelated(related: Service[], context: string, limit = 2): Service[] {
+  return related
+    .map((s, i) => ({ s, i, hits: s.relatedKeywords.filter((k) => context.includes(k)).length }))
+    .filter((x) => x.hits > 0)
+    .sort((a, b) => b.hits - a.hits || a.i - b.i)
+    .slice(0, limit)
+    .map((x) => x.s);
+}
+
 export async function getServiceMap(): Promise<Map<string, Service>> {
   const services = await getServices();
   return new Map(services.map((s) => [s.id, s]));
@@ -88,7 +111,7 @@ export async function getGuides(): Promise<Guide[]> {
 export const ARTICLE_TYPES = {
   comparison: { label: "業種別比較", path: (slug: string) => `/compare/${slug}/` },
   versus: { label: "2社徹底比較（VS）", path: (slug: string) => `/vs/${slug}/` },
-  guide: { label: "補助金・導入ガイド", path: (slug: string) => `/guide/${slug}/` },
+  guide: { label: "導入・法改正ガイド", path: (slug: string) => `/guide/${slug}/` },
 } as const;
 export type ArticleType = keyof typeof ARTICLE_TYPES;
 

@@ -58,7 +58,8 @@ async function readJson(file) {
 async function loadServices() {
   const files = (await readdir(SERVICES_DIR)).filter((f) => f.endsWith(".json"));
   const services = await Promise.all(files.map((f) => readJson(path.join(SERVICES_DIR, f))));
-  return services.sort((a, b) => a.priority - b.priority);
+  // 給与計算代行・会計ソフトなどの関連サービス（group: "related"）は比較対象ではないので、記事の生成・チェックには使わない
+  return services.filter((s) => (s.group ?? "system") === "system").sort((a, b) => a.priority - b.priority);
 }
 
 async function existingSlugs(dir) {
