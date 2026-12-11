@@ -1,0 +1,41 @@
+---
+import type { Service } from "../lib/data";
+import CtaButton from "./CtaButton.astro";
+
+interface Props {
+  service: Service | undefined;
+  heading?: string;
+}
+
+const { service, heading = "どのシステムが合うか迷ったら、まずは無料で相談" } = Astro.props;
+---
+
+{
+  service && (
+    <section class="rounded-2xl border-2 border-cta-500 bg-gradient-to-br from-orange-50 to-white p-5 sm:p-7">
+      <p class="mb-2 inline-block rounded-full bg-cta-500 px-3 py-1 text-xs font-bold text-white">
+        {service.badgeText || "おすすめ"}
+      </p>
+      <h2 class="text-lg font-bold leading-snug text-slate-900 sm:text-2xl">{heading}</h2>
+      {service.summary && <p class="mt-2 text-sm leading-relaxed text-slate-700 sm:text-base">{service.summary}</p>}
+      <ul class="mt-4 grid gap-2 text-sm sm:grid-cols-3">
+        <li class="rounded-lg bg-white px-3 py-2 shadow-sm">
+          <span class="block text-xs text-slate-500">相談料</span>
+          <span class="font-bold text-slate-900">{service.initialFee}</span>
+        </li>
+        <li class="rounded-lg bg-white px-3 py-2 shadow-sm">
+          <span class="block text-xs text-slate-500">サービス内容</span>
+          <span class="font-bold text-slate-900">{service.freeTrial}</span>
+        </li>
+        <li class="rounded-lg bg-white px-3 py-2 shadow-sm">
+          <span class="block text-xs text-slate-500">対応業種</span>
+          <span class="font-bold text-slate-900">{service.targetIndustries.slice(0, 3).join("・")}ほか</span>
+        </li>
+      </ul>
+      <div class="mt-5 text-center">
+        <CtaButton service={service} label={`${service.name}で無料相談する`} size="lg" />
+        <p class="mt-2 text-xs text-slate-500">［PR］{service.name}</p>
+      </div>
+    </section>
+  )
+}

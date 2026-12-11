@@ -1,0 +1,983 @@
+[
+  {
+    "id": "000",
+    "keyword": "パート アルバイト 勤怠管理システム シフト",
+    "industry": "パート・アルバイト中心の店舗",
+    "condition": "シフトと打刻をまとめて管理",
+    "status": "completed",
+    "slug": "part-time-shift-attendance",
+    "completedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "001",
+    "keyword": "飲食店 勤怠管理システム シフト管理",
+    "industry": "飲食店",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "002",
+    "keyword": "飲食店 勤怠管理システム アルバイト勤怠",
+    "industry": "飲食店",
+    "condition": "アルバイト勤怠",
+    "status": "pending"
+  },
+  {
+    "id": "003",
+    "keyword": "飲食店 勤怠管理システム 複数店舗管理",
+    "industry": "飲食店",
+    "condition": "複数店舗管理",
+    "status": "pending"
+  },
+  {
+    "id": "004",
+    "keyword": "飲食店 勤怠管理システム 給与計算連携",
+    "industry": "飲食店",
+    "condition": "給与計算連携",
+    "status": "pending"
+  },
+  {
+    "id": "005",
+    "keyword": "飲食店 勤怠管理システム 打刻不正防止",
+    "industry": "飲食店",
+    "condition": "打刻不正防止",
+    "status": "pending"
+  },
+  {
+    "id": "006",
+    "keyword": "居酒屋 勤怠管理システム 深夜勤務管理",
+    "industry": "居酒屋",
+    "condition": "深夜勤務管理",
+    "status": "pending"
+  },
+  {
+    "id": "007",
+    "keyword": "居酒屋 勤怠管理システム シフト管理",
+    "industry": "居酒屋",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "008",
+    "keyword": "カフェ 勤怠管理システム シフト管理",
+    "industry": "カフェ",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "009",
+    "keyword": "カフェ 勤怠管理システム スマホ打刻",
+    "industry": "カフェ",
+    "condition": "スマホ打刻",
+    "status": "pending"
+  },
+  {
+    "id": "010",
+    "keyword": "小売店 勤怠管理システム シフト管理",
+    "industry": "小売店",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "011",
+    "keyword": "小売店 勤怠管理システム 複数店舗管理",
+    "industry": "小売店",
+    "condition": "複数店舗管理",
+    "status": "pending"
+  },
+  {
+    "id": "012",
+    "keyword": "小売店 勤怠管理システム ICカード打刻",
+    "industry": "小売店",
+    "condition": "ICカード打刻",
+    "status": "pending"
+  },
+  {
+    "id": "013",
+    "keyword": "コンビニ 勤怠管理システム 24時間シフト",
+    "industry": "コンビニ",
+    "condition": "24時間シフト",
+    "status": "pending"
+  },
+  {
+    "id": "014",
+    "keyword": "コンビニ 勤怠管理システム アルバイト勤怠",
+    "industry": "コンビニ",
+    "condition": "アルバイト勤怠",
+    "status": "pending"
+  },
+  {
+    "id": "015",
+    "keyword": "美容室 勤怠管理システム 給与連携",
+    "industry": "美容室",
+    "condition": "給与連携",
+    "status": "pending"
+  },
+  {
+    "id": "016",
+    "keyword": "美容室 勤怠管理システム 歩合給管理",
+    "industry": "美容室",
+    "condition": "歩合給管理",
+    "status": "pending"
+  },
+  {
+    "id": "017",
+    "keyword": "美容室 勤怠管理システム シフト管理",
+    "industry": "美容室",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "018",
+    "keyword": "ネイルサロン 勤怠管理システム 少人数",
+    "industry": "ネイルサロン",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "019",
+    "keyword": "エステサロン 勤怠管理システム シフト管理",
+    "industry": "エステサロン",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "020",
+    "keyword": "エステサロン 勤怠管理システム 複数店舗管理",
+    "industry": "エステサロン",
+    "condition": "複数店舗管理",
+    "status": "pending"
+  },
+  {
+    "id": "021",
+    "keyword": "整骨院 勤怠管理システム 少人数",
+    "industry": "整骨院",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "022",
+    "keyword": "介護施設 勤怠管理システム 夜勤シフト",
+    "industry": "介護施設",
+    "condition": "夜勤シフト",
+    "status": "pending"
+  },
+  {
+    "id": "023",
+    "keyword": "介護施設 勤怠管理システム 変形労働時間制",
+    "industry": "介護施設",
+    "condition": "変形労働時間制",
+    "status": "pending"
+  },
+  {
+    "id": "024",
+    "keyword": "介護施設 勤怠管理システム 複数事業所管理",
+    "industry": "介護施設",
+    "condition": "複数事業所管理",
+    "status": "pending"
+  },
+  {
+    "id": "025",
+    "keyword": "介護施設 勤怠管理システム 有休管理",
+    "industry": "介護施設",
+    "condition": "有休管理",
+    "status": "pending"
+  },
+  {
+    "id": "026",
+    "keyword": "訪問介護 勤怠管理システム 直行直帰GPS",
+    "industry": "訪問介護",
+    "condition": "直行直帰GPS",
+    "status": "pending"
+  },
+  {
+    "id": "027",
+    "keyword": "訪問介護 勤怠管理システム スマホ打刻",
+    "industry": "訪問介護",
+    "condition": "スマホ打刻",
+    "status": "pending"
+  },
+  {
+    "id": "028",
+    "keyword": "保育園 勤怠管理システム シフト管理",
+    "industry": "保育園",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "029",
+    "keyword": "保育園 勤怠管理システム 変形労働時間制",
+    "industry": "保育園",
+    "condition": "変形労働時間制",
+    "status": "pending"
+  },
+  {
+    "id": "030",
+    "keyword": "病院 勤怠管理システム 夜勤シフト",
+    "industry": "病院",
+    "condition": "夜勤シフト",
+    "status": "pending"
+  },
+  {
+    "id": "031",
+    "keyword": "病院 勤怠管理システム 変形労働時間制",
+    "industry": "病院",
+    "condition": "変形労働時間制",
+    "status": "pending"
+  },
+  {
+    "id": "032",
+    "keyword": "クリニック 勤怠管理システム シフト管理",
+    "industry": "クリニック",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "033",
+    "keyword": "クリニック 勤怠管理システム 少人数",
+    "industry": "クリニック",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "034",
+    "keyword": "歯科医院 勤怠管理システム シフト管理",
+    "industry": "歯科医院",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "035",
+    "keyword": "歯科医院 勤怠管理システム 給与計算連携",
+    "industry": "歯科医院",
+    "condition": "給与計算連携",
+    "status": "pending"
+  },
+  {
+    "id": "036",
+    "keyword": "薬局 勤怠管理システム シフト管理",
+    "industry": "薬局",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "037",
+    "keyword": "薬局 勤怠管理システム 複数店舗管理",
+    "industry": "薬局",
+    "condition": "複数店舗管理",
+    "status": "pending"
+  },
+  {
+    "id": "038",
+    "keyword": "建設業 勤怠管理システム 直行直帰GPS",
+    "industry": "建設業",
+    "condition": "直行直帰GPS",
+    "status": "pending"
+  },
+  {
+    "id": "039",
+    "keyword": "建設業 勤怠管理システム 現場ごとの工数管理",
+    "industry": "建設業",
+    "condition": "現場ごとの工数管理",
+    "status": "pending"
+  },
+  {
+    "id": "040",
+    "keyword": "建設業 勤怠管理システム 日給月給の給与計算",
+    "industry": "建設業",
+    "condition": "日給月給の給与計算",
+    "status": "pending"
+  },
+  {
+    "id": "041",
+    "keyword": "工務店 勤怠管理システム 直行直帰GPS",
+    "industry": "工務店",
+    "condition": "直行直帰GPS",
+    "status": "pending"
+  },
+  {
+    "id": "042",
+    "keyword": "工務店 勤怠管理システム 少人数",
+    "industry": "工務店",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "043",
+    "keyword": "設備工事業 勤怠管理システム 直行直帰GPS",
+    "industry": "設備工事業",
+    "condition": "直行直帰GPS",
+    "status": "pending"
+  },
+  {
+    "id": "044",
+    "keyword": "設備工事業 勤怠管理システム スマホ打刻",
+    "industry": "設備工事業",
+    "condition": "スマホ打刻",
+    "status": "pending"
+  },
+  {
+    "id": "045",
+    "keyword": "運送業 勤怠管理システム 長時間労働管理",
+    "industry": "運送業",
+    "condition": "長時間労働管理",
+    "status": "pending"
+  },
+  {
+    "id": "046",
+    "keyword": "運送業 勤怠管理システム 残業上限管理",
+    "industry": "運送業",
+    "condition": "残業上限管理",
+    "status": "pending"
+  },
+  {
+    "id": "047",
+    "keyword": "倉庫・物流 勤怠管理システム シフト管理",
+    "industry": "倉庫・物流",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "048",
+    "keyword": "倉庫・物流 勤怠管理システム 派遣・パート勤怠",
+    "industry": "倉庫・物流",
+    "condition": "派遣・パート勤怠",
+    "status": "pending"
+  },
+  {
+    "id": "049",
+    "keyword": "製造業 勤怠管理システム 交替勤務",
+    "industry": "製造業",
+    "condition": "交替勤務",
+    "status": "pending"
+  },
+  {
+    "id": "050",
+    "keyword": "製造業 勤怠管理システム ICカード打刻",
+    "industry": "製造業",
+    "condition": "ICカード打刻",
+    "status": "pending"
+  },
+  {
+    "id": "051",
+    "keyword": "製造業 勤怠管理システム 工数管理",
+    "industry": "製造業",
+    "condition": "工数管理",
+    "status": "pending"
+  },
+  {
+    "id": "052",
+    "keyword": "工場 勤怠管理システム 顔認証打刻",
+    "industry": "工場",
+    "condition": "顔認証打刻",
+    "status": "pending"
+  },
+  {
+    "id": "053",
+    "keyword": "IT企業 勤怠管理システム フレックス",
+    "industry": "IT企業",
+    "condition": "フレックス",
+    "status": "pending"
+  },
+  {
+    "id": "054",
+    "keyword": "IT企業 勤怠管理システム リモートワーク",
+    "industry": "IT企業",
+    "condition": "リモートワーク",
+    "status": "pending"
+  },
+  {
+    "id": "055",
+    "keyword": "IT企業 勤怠管理システム 工数管理",
+    "industry": "IT企業",
+    "condition": "工数管理",
+    "status": "pending"
+  },
+  {
+    "id": "056",
+    "keyword": "Web制作会社 勤怠管理システム 裁量労働制",
+    "industry": "Web制作会社",
+    "condition": "裁量労働制",
+    "status": "pending"
+  },
+  {
+    "id": "057",
+    "keyword": "Web制作会社 勤怠管理システム 工数管理",
+    "industry": "Web制作会社",
+    "condition": "工数管理",
+    "status": "pending"
+  },
+  {
+    "id": "058",
+    "keyword": "ソフトウェア開発会社 勤怠管理システム プロジェクト工数管理",
+    "industry": "ソフトウェア開発会社",
+    "condition": "プロジェクト工数管理",
+    "status": "pending"
+  },
+  {
+    "id": "059",
+    "keyword": "ソフトウェア開発会社 勤怠管理システム フレックス",
+    "industry": "ソフトウェア開発会社",
+    "condition": "フレックス",
+    "status": "pending"
+  },
+  {
+    "id": "060",
+    "keyword": "コールセンター 勤怠管理システム シフト管理",
+    "industry": "コールセンター",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "061",
+    "keyword": "コールセンター 勤怠管理システム 大人数の打刻",
+    "industry": "コールセンター",
+    "condition": "大人数の打刻",
+    "status": "pending"
+  },
+  {
+    "id": "062",
+    "keyword": "不動産会社 勤怠管理システム 直行直帰",
+    "industry": "不動産会社",
+    "condition": "直行直帰",
+    "status": "pending"
+  },
+  {
+    "id": "063",
+    "keyword": "不動産会社 勤怠管理システム 休日管理",
+    "industry": "不動産会社",
+    "condition": "休日管理",
+    "status": "pending"
+  },
+  {
+    "id": "064",
+    "keyword": "営業会社 勤怠管理システム 外回りGPS打刻",
+    "industry": "営業会社",
+    "condition": "外回りGPS打刻",
+    "status": "pending"
+  },
+  {
+    "id": "065",
+    "keyword": "営業会社 勤怠管理システム スマホ打刻",
+    "industry": "営業会社",
+    "condition": "スマホ打刻",
+    "status": "pending"
+  },
+  {
+    "id": "066",
+    "keyword": "士業事務所 勤怠管理システム 少人数",
+    "industry": "士業事務所",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "067",
+    "keyword": "士業事務所 勤怠管理システム 給与計算連携",
+    "industry": "士業事務所",
+    "condition": "給与計算連携",
+    "status": "pending"
+  },
+  {
+    "id": "068",
+    "keyword": "税理士事務所 勤怠管理システム 繁忙期の残業管理",
+    "industry": "税理士事務所",
+    "condition": "繁忙期の残業管理",
+    "status": "pending"
+  },
+  {
+    "id": "069",
+    "keyword": "税理士事務所 勤怠管理システム 少人数",
+    "industry": "税理士事務所",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "070",
+    "keyword": "学習塾 勤怠管理システム コマ給の勤怠",
+    "industry": "学習塾",
+    "condition": "コマ給の勤怠",
+    "status": "pending"
+  },
+  {
+    "id": "071",
+    "keyword": "学習塾 勤怠管理システム アルバイト講師管理",
+    "industry": "学習塾",
+    "condition": "アルバイト講師管理",
+    "status": "pending"
+  },
+  {
+    "id": "072",
+    "keyword": "ホテル・旅館 勤怠管理システム 夜勤シフト",
+    "industry": "ホテル・旅館",
+    "condition": "夜勤シフト",
+    "status": "pending"
+  },
+  {
+    "id": "073",
+    "keyword": "ホテル・旅館 勤怠管理システム 変形労働時間制",
+    "industry": "ホテル・旅館",
+    "condition": "変形労働時間制",
+    "status": "pending"
+  },
+  {
+    "id": "074",
+    "keyword": "清掃業 勤怠管理システム 直行直帰GPS",
+    "industry": "清掃業",
+    "condition": "直行直帰GPS",
+    "status": "pending"
+  },
+  {
+    "id": "075",
+    "keyword": "清掃業 勤怠管理システム 複数現場管理",
+    "industry": "清掃業",
+    "condition": "複数現場管理",
+    "status": "pending"
+  },
+  {
+    "id": "076",
+    "keyword": "警備会社 勤怠管理システム 夜勤シフト",
+    "industry": "警備会社",
+    "condition": "夜勤シフト",
+    "status": "pending"
+  },
+  {
+    "id": "077",
+    "keyword": "警備会社 勤怠管理システム 直行直帰",
+    "industry": "警備会社",
+    "condition": "直行直帰",
+    "status": "pending"
+  },
+  {
+    "id": "078",
+    "keyword": "フィットネスジム 勤怠管理システム シフト管理",
+    "industry": "フィットネスジム",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "079",
+    "keyword": "アパレル店 勤怠管理システム シフト管理",
+    "industry": "アパレル店",
+    "condition": "シフト管理",
+    "status": "pending"
+  },
+  {
+    "id": "080",
+    "keyword": "スタートアップ 勤怠管理システム 無料プラン",
+    "industry": "スタートアップ",
+    "condition": "無料プラン",
+    "status": "pending"
+  },
+  {
+    "id": "081",
+    "keyword": "スタートアップ 勤怠管理システム 労務手続き電子化",
+    "industry": "スタートアップ",
+    "condition": "労務手続き電子化",
+    "status": "pending"
+  },
+  {
+    "id": "082",
+    "keyword": "NPO法人 勤怠管理システム 低コスト",
+    "industry": "NPO法人",
+    "condition": "低コスト",
+    "status": "pending"
+  },
+  {
+    "id": "083",
+    "keyword": "NPO法人 勤怠管理システム 少人数",
+    "industry": "NPO法人",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "084",
+    "keyword": "従業員10名以下 勤怠管理システム 無料プラン",
+    "industry": "従業員10名以下",
+    "condition": "無料プラン",
+    "status": "pending"
+  },
+  {
+    "id": "085",
+    "keyword": "従業員10名以下 勤怠管理システム 低コスト",
+    "industry": "従業員10名以下",
+    "condition": "低コスト",
+    "status": "pending"
+  },
+  {
+    "id": "086",
+    "keyword": "従業員10名以下 勤怠管理システム 給与計算一体型",
+    "industry": "従業員10名以下",
+    "condition": "給与計算一体型",
+    "status": "pending"
+  },
+  {
+    "id": "087",
+    "keyword": "従業員30名以下 勤怠管理システム 低コスト",
+    "industry": "従業員30名以下",
+    "condition": "低コスト",
+    "status": "pending"
+  },
+  {
+    "id": "088",
+    "keyword": "従業員30名以下 勤怠管理システム 労務手続き電子化",
+    "industry": "従業員30名以下",
+    "condition": "労務手続き電子化",
+    "status": "pending"
+  },
+  {
+    "id": "089",
+    "keyword": "従業員50名以下 勤怠管理システム 給与計算連携",
+    "industry": "従業員50名以下",
+    "condition": "給与計算連携",
+    "status": "pending"
+  },
+  {
+    "id": "090",
+    "keyword": "従業員50名以下 勤怠管理システム 年末調整",
+    "industry": "従業員50名以下",
+    "condition": "年末調整",
+    "status": "pending"
+  },
+  {
+    "id": "091",
+    "keyword": "従業員100名以上 勤怠管理システム 承認ワークフロー",
+    "industry": "従業員100名以上",
+    "condition": "承認ワークフロー",
+    "status": "pending"
+  },
+  {
+    "id": "092",
+    "keyword": "従業員100名以上 勤怠管理システム 複数拠点管理",
+    "industry": "従業員100名以上",
+    "condition": "複数拠点管理",
+    "status": "pending"
+  },
+  {
+    "id": "093",
+    "keyword": "中小企業 勤怠管理システム 打刻不正防止",
+    "industry": "中小企業",
+    "condition": "打刻不正防止",
+    "status": "pending"
+  },
+  {
+    "id": "094",
+    "keyword": "中小企業 勤怠管理システム 残業上限管理",
+    "industry": "中小企業",
+    "condition": "残業上限管理",
+    "status": "pending"
+  },
+  {
+    "id": "095",
+    "keyword": "中小企業 勤怠管理システム 有休管理",
+    "industry": "中小企業",
+    "condition": "有休管理",
+    "status": "pending"
+  },
+  {
+    "id": "096",
+    "keyword": "中小企業 勤怠管理システム Excelから移行",
+    "industry": "中小企業",
+    "condition": "Excelから移行",
+    "status": "pending"
+  },
+  {
+    "id": "097",
+    "keyword": "個人事業主 勤怠管理システム スタッフ1名から",
+    "industry": "個人事業主",
+    "condition": "スタッフ1名から",
+    "status": "pending"
+  },
+  {
+    "id": "098",
+    "keyword": "個人事業主 勤怠管理システム 低コスト",
+    "industry": "個人事業主",
+    "condition": "低コスト",
+    "status": "pending"
+  },
+  {
+    "id": "099",
+    "keyword": "ひとり法人 勤怠管理システム 勤怠と給与をまとめる",
+    "industry": "ひとり法人",
+    "condition": "勤怠と給与をまとめる",
+    "status": "pending"
+  },
+  {
+    "id": "100",
+    "keyword": "多店舗展開の会社 勤怠管理システム 店舗別集計",
+    "industry": "多店舗展開の会社",
+    "condition": "店舗別集計",
+    "status": "pending"
+  },
+  {
+    "id": "101",
+    "articleType": "versus",
+    "keyword": "KING OF TIME ジョブカン勤怠管理 比較",
+    "serviceIds": [
+      "king-of-time",
+      "jobcan"
+    ],
+    "status": "completed",
+    "slug": "king-of-time-vs-jobcan",
+    "completedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "102",
+    "articleType": "versus",
+    "keyword": "KING OF TIME マネーフォワード クラウド勤怠 比較",
+    "serviceIds": [
+      "king-of-time",
+      "moneyforward-kintai"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "103",
+    "articleType": "versus",
+    "keyword": "KING OF TIME freee人事労務 比較",
+    "serviceIds": [
+      "king-of-time",
+      "freee-jinji"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "104",
+    "articleType": "versus",
+    "keyword": "KING OF TIME SmartHR 比較",
+    "serviceIds": [
+      "king-of-time",
+      "smarthr"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "105",
+    "articleType": "versus",
+    "keyword": "ジョブカン勤怠管理 マネーフォワード クラウド勤怠 比較",
+    "serviceIds": [
+      "jobcan",
+      "moneyforward-kintai"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "106",
+    "articleType": "versus",
+    "keyword": "ジョブカン勤怠管理 freee人事労務 比較",
+    "serviceIds": [
+      "jobcan",
+      "freee-jinji"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "107",
+    "articleType": "versus",
+    "keyword": "ジョブカン勤怠管理 SmartHR 比較",
+    "serviceIds": [
+      "jobcan",
+      "smarthr"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "108",
+    "articleType": "versus",
+    "keyword": "マネーフォワード クラウド勤怠 freee人事労務 比較",
+    "serviceIds": [
+      "moneyforward-kintai",
+      "freee-jinji"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "109",
+    "articleType": "versus",
+    "keyword": "マネーフォワード クラウド勤怠 SmartHR 比較",
+    "serviceIds": [
+      "moneyforward-kintai",
+      "smarthr"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "110",
+    "articleType": "versus",
+    "keyword": "freee人事労務 SmartHR 比較",
+    "serviceIds": [
+      "freee-jinji",
+      "smarthr"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "200",
+    "articleType": "guide",
+    "keyword": "36協定 残業時間 管理 勤怠システム",
+    "topic": "法改正対応",
+    "subsidy": true,
+    "status": "completed",
+    "slug": "overtime-36-agreement-attendance",
+    "completedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "201",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 選び方 中小企業",
+    "topic": "選び方",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "202",
+    "articleType": "guide",
+    "keyword": "タイムカード 勤怠管理システム 移行 手順",
+    "topic": "タイムカードからの移行",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "203",
+    "articleType": "guide",
+    "keyword": "Excel 勤怠管理 システム 移行",
+    "topic": "Excelからの移行",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "204",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 給与計算ソフト 連携 方法",
+    "topic": "給与計算ソフト連携",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "205",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 導入 失敗 注意点",
+    "topic": "導入の注意点",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "206",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 打刻方法 比較 ICカード 顔認証 スマホ",
+    "topic": "打刻方法の選び方",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "207",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 無料トライアル 確認ポイント",
+    "topic": "無料トライアルの使い方",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "208",
+    "articleType": "guide",
+    "keyword": "シフト管理 Excel からシステムへ 切り替え",
+    "topic": "シフト管理の移行",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "209",
+    "articleType": "guide",
+    "keyword": "有給休暇 管理 システム 年5日 取得 管理",
+    "topic": "有休管理",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "210",
+    "articleType": "guide",
+    "keyword": "勤怠管理 客観的な記録 方法",
+    "topic": "労働時間の記録",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "211",
+    "articleType": "guide",
+    "keyword": "業務改善助成金 勤怠管理システム 確認ポイント",
+    "topic": "業務改善助成金",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "212",
+    "articleType": "guide",
+    "keyword": "IT導入補助金 勤怠管理システム 申請前の準備",
+    "topic": "IT導入補助金",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "213",
+    "articleType": "guide",
+    "keyword": "働き方改革推進支援助成金 勤怠管理 確認ポイント",
+    "topic": "働き方改革推進支援助成金",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "214",
+    "articleType": "guide",
+    "keyword": "残業上限規制 対応 勤怠管理 チェックリスト",
+    "topic": "残業上限規制",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "215",
+    "articleType": "guide",
+    "keyword": "労働関係の法改正 勤怠管理 チェックリスト",
+    "topic": "法改正チェックリスト",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "216",
+    "articleType": "guide",
+    "keyword": "電子帳簿保存法 給与明細 勤怠データ 保存",
+    "topic": "電子帳簿保存法",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "217",
+    "articleType": "guide",
+    "keyword": "フレックスタイム制 勤怠管理 導入 ポイント",
+    "topic": "フレックスタイム制",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "218",
+    "articleType": "guide",
+    "keyword": "変形労働時間制 勤怠管理 システム 設定",
+    "topic": "変形労働時間制",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "219",
+    "articleType": "guide",
+    "keyword": "給与明細 電子化 手順 従業員の同意",
+    "topic": "給与明細の電子化",
+    "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "220",
+    "articleType": "guide",
+    "keyword": "年末調整 電子化 労務ソフト 導入 準備",
+    "topic": "年末調整の電子化",
+    "subsidy": true,
+    "status": "pending"
+  }
+]

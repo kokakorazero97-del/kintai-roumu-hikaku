@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import ArticleCards from "../../components/ArticleCards.astro";
+import ConsultBanner from "../../components/ConsultBanner.astro";
+import { ARTICLE_TYPES, CONSULT_SERVICE_ID, getGuides, getServiceMap } from "../../lib/data";
+
+const list = await getGuides();
+const serviceMap = await getServiceMap();
+const items = list.map((g) => ({
+  href: ARTICLE_TYPES.guide.path(g.slug),
+  title: g.title,
+  label: g.topic,
+  description: g.metaDescription,
+  updatedAt: g.updatedAt,
+}));
+---
+
+<BaseLayout
+  title={`勤怠管理・労務の${ARTICLE_TYPES.guide.label}一覧`}
+  description="勤怠管理システムの選び方、タイムカード・Excelからの移行、給与計算ソフトとの連携、助成金の活用、法改正への対応など、導入前の悩みを解決するガイド記事の一覧です。"
+>
+  <nav class="mb-4 text-xs text-slate-500" aria-label="パンくずリスト">
+    <a href="/" class="hover:underline">トップ</a> › <span>{ARTICLE_TYPES.guide.label}</span>
+  </nav>
+  <h1 class="mb-2 text-2xl font-bold text-slate-900 sm:text-3xl">導入・法改正・助成金ガイド</h1>
+  <p class="mb-6 text-sm leading-relaxed text-slate-600">導入の手順や移行のコツ、法改正への備え、助成金を使うときの確認ポイントなど、勤怠管理・労務システムを導入する前に知っておきたいことをまとめています。</p>
+  <ArticleCards items={items} />
+  <div class="mt-10"><ConsultBanner service={serviceMap.get(CONSULT_SERVICE_ID)} /></div>
+</BaseLayout>

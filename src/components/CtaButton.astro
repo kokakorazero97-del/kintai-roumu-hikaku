@@ -1,0 +1,102 @@
+---
+/**
+ * サービスのボタン。優先順:
+ * 1. アフィリエイトリンクがあるサービス: そのリンク（A8 計測ピクセル付き）
+ * 2. 仮枠（リンク未設定・"#"）で、実リンクのある一括比較・相談案件（fallbackServiceId / CONSULT_SERVICE_ID）があるとき:
+ *    その案件への誘導ボタン。遷移先がそのサービスの公式サイトだと誤認されないよう、文言と注記で明示する
+ * 3. それも無く公式サイトの URL（officialUrl）があるとき: 公式サイトの案内（広告ではないので PR 表記・ピクセルなし）
+ * 4. どれも無いとき: 自サイトのレビューページへのリンク
+ * どの場合も href="#" は出さない。計測ピクセルは URL ごとにページ全体で 1 回だけ出す（Astro.locals で出力済みを記録）。
+ */
+import type { Service } from "../lib/data";
+import { consultFallbackFor, getServiceMap, hasAffiliateLink } from "../lib/data";
+
+interface Props {
+  service: Service;
+  /** アフィリエイトリンクがあるサービスのボタン文言（仮枠の誘導ボタン・公式サイト案内には使わない） */
+  label?: string;
+  size?: "sm" | "md" | "lg";
+}
+
+const { service, label, size = "md" } = Astro.props;
+const isAffiliate = hasAffiliateLink(service);
+const fallback = isAffiliate ? undefined : consultFallbackFor(service, await getServiceMap());
+const target = isAffiliate ? service : fallback;
+const official = !target && service.officialUrl ? service.officialUrl : "";
+
+const text = isAffiliate
+  ? (label ?? `${service.name}の公式サイトを見る`)
+  : fallback
+    ? size === "sm"
+      ? `${service.name}も含めて一括比較（無料）`
+      : `${service.name}を含む複数社をまとめて比較・相談（無料）`
+    : official
+      ? `${service.name}の公式サイトへ`
+      : `${service.name}の詳細を見る`;
+
+const sizeClass = {
+  sm: "px-3 py-2 text-xs sm:text-sm",
+  md: "px-5 py-3 text-sm sm:text-base",
+  lg: "px-6 py-4 text-base sm:text-lg",
+}[size];
+
+// 計測ピクセル: 同じ URL はページ全体で 1 回だけ（Astro.locals はページごとに作り直される）
+const renderedPixels = (Astro.locals.renderedTrackingPixels ??= new Set<string>());
+const pixelUrl =
+  target?.trackingPixelUrl && !renderedPixels.has(target.trackingPixelUrl) ? target.trackingPixelUrl : "";
+if (pixelUrl) renderedPixels.add(pixelUrl);
+---
+
+{
+  target ? (
+    <span class="relative inline-flex flex-col items-center">
+      <a
+        href={target.affiliateUrl}
+        target="_blank"
+        rel="nofollow sponsored noopener"
+        class={`inline-flex items-center justify-center gap-2 rounded-full font-bold text-white shadow-md transition ${
+          isAffiliate
+            ? "bg-cta-500 shadow-orange-200 hover:bg-cta-600"
+            : "bg-brand-700 shadow-blue-200 hover:bg-brand-900"
+        } ${sizeClass}`}
+      >
+        {text}
+        <span aria-hidden="true">›</span>
+      </a>
+      {!isAffiliate && (
+        <span class="mt-1 text-[10px] leading-snug text-slate-500 sm:text-[11px]">
+          ［PR］{target.name}（一括比較・相談サービス）へ移動します
+        </span>
+      )}
+      {pixelUrl && (
+        <img
+          src={pixelUrl}
+          width="1"
+          height="1"
+          alt=""
+          loading="eager"
+          decoding="async"
+          class="pointer-events-none absolute left-0 top-0 size-px border-0"
+        />
+      )}
+    </span>
+  ) : official ? (
+    <a
+      href={official}
+      target="_blank"
+      rel="nofollow noopener"
+      class={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-700 bg-white font-bold text-brand-700 transition hover:bg-brand-50 ${sizeClass}`}
+    >
+      {text}
+      <span aria-hidden="true">↗</span>
+    </a>
+  ) : (
+    <a
+      href={`/service/${service.id}/`}
+      class={`inline-flex items-center justify-center gap-2 rounded-full border-2 border-brand-700 bg-white font-bold text-brand-700 transition hover:bg-brand-50 ${sizeClass}`}
+    >
+      {text}
+      <span aria-hidden="true">›</span>
+    </a>
+  )
+}
