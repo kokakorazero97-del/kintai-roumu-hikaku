@@ -31,7 +31,9 @@
     "keyword": "飲食店 勤怠管理システム 複数店舗管理",
     "industry": "飲食店",
     "condition": "複数店舗管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "restaurant-multi-store-attendance",
+    "completedAt": "2026-12-12T23:07:32.313Z"
   },
   {
     "id": "004",
@@ -756,7 +758,9 @@
       "king-of-time",
       "smarthr"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "king-of-time-vs-smarthr",
+    "completedAt": "2026-12-12T23:07:40.125Z"
   },
   {
     "id": "105",
@@ -854,7 +858,9 @@
     "keyword": "Excel 勤怠管理 システム 移行",
     "topic": "Excelからの移行",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-excel-migration",
+    "completedAt": "2026-12-12T23:07:44.375Z"
   },
   {
     "id": "204",
