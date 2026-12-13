@@ -40,7 +40,9 @@
     "keyword": "飲食店 勤怠管理システム 給与計算連携",
     "industry": "飲食店",
     "condition": "給与計算連携",
-    "status": "pending"
+    "status": "completed",
+    "slug": "restaurant-kintai-kyuyo",
+    "completedAt": "2026-12-13T23:14:11.406Z"
   },
   {
     "id": "005",
@@ -770,7 +772,9 @@
       "jobcan",
       "moneyforward-kintai"
     ],
-    "status": "pending"
+    "status": "pending",
+    "attempts": 1,
+    "lastError": "マスターデータに無い表現: 多くの企業に導入"
   },
   {
     "id": "106",
@@ -868,7 +872,9 @@
     "keyword": "勤怠管理システム 給与計算ソフト 連携 方法",
     "topic": "給与計算ソフト連携",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-kyuyo-renkei-method",
+    "completedAt": "2026-12-13T23:14:23.125Z"
   },
   {
     "id": "205",
