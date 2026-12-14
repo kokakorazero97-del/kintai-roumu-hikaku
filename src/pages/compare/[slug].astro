@@ -4,9 +4,11 @@ import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import SpecTable from "../../components/SpecTable.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
+import AlternativeCard from "../../components/AlternativeCard.astro";
+import { alternativeFor, relatedForComparison } from "../../lib/monetization";
 import {
   getRelatedServices,
-  pickRelated,
+  monetizedFirst,
   CONSULT_SERVICE_ID,
   formatDate,
   getComparisons,
@@ -26,9 +28,11 @@ interface Props {
 
 const { comparison: c } = Astro.props;
 const serviceMap = await getServiceMap();
-const services = resolveServices(c.recommendedServiceIds, serviceMap);
+// 実リンクのあるサービスを先に並べる（掲載順の考え方は比較表の下に明記する。料金・評価の内容は変えない）
+const services = monetizedFirst(resolveServices(c.recommendedServiceIds, serviceMap));
+const alternative = alternativeFor(services, serviceMap);
 const consult = serviceMap.get(CONSULT_SERVICE_ID);
-const relatedServices = pickRelated(await getRelatedServices(), `${c.keyword ?? ""} ${c.title} ${c.targetIndustry}`);
+const relatedServices = relatedForComparison(c, await getRelatedServices());
 const reasonOf = (id: string) => c.serviceReasons.find((r) => r.serviceId === id)?.reason;
 
 const related = (await getComparisons())
@@ -104,9 +108,12 @@ const breadcrumbLd = {
 
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
-      <SpecTable services={services} />
+      <SpecTable services={services} highlightFirst={false} />
       <p class="mt-2 text-xs text-slate-500">※ 料金は税込の目安です。周辺機器・決済端末などの費用は別途かかる場合があります。</p>
+      <p class="mt-1 text-xs text-slate-500">※ 掲載順は、公式サイトへの広告リンク（PR）の有無も含めて当サイトが決めています。順番はサービスの優劣を示すものではなく、料金・機能は各社の公式情報にもとづいて同じ基準で掲載しています。</p>
     </section>
+
+    {alternative && <AlternativeCard service={alternative} comparedNames={services.map((s) => s.name)} />}
 
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">
@@ -115,9 +122,8 @@ const breadcrumbLd = {
       <div class="space-y-4">
         {
           services.map((s, i) => (
-            <div class={`rounded-xl border bg-white p-5 shadow-sm ${i === 0 ? "border-cta-500" : "border-slate-200"}`}>
+            <div class="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
               <div class="flex flex-wrap items-baseline gap-2">
-                <span class="text-sm font-bold text-brand-700">{i + 1}.</span>
                 <h3 class="text-lg font-bold text-slate-900">{s.name}</h3>
                 {s.badgeText && (
                   <span class="rounded-full bg-orange-100 px-2 py-0.5 text-[11px] font-semibold text-cta-600">{s.badgeText}</span>
@@ -146,6 +152,8 @@ const breadcrumbLd = {
         }
       </div>
     </section>
+
+    <RelatedServices services={relatedServices} />
 
     {
       c.faqs.length > 0 && (
@@ -176,7 +184,6 @@ const breadcrumbLd = {
     </section>
 
     <ConsultBanner service={consult} heading="自社に合う勤怠管理システムを、無料でまとめて比較しませんか？" />
-    <RelatedServices services={relatedServices} />
 
     {
       related.length > 0 && (

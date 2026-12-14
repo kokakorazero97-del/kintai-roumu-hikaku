@@ -4,9 +4,9 @@ import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
+import { pickRelatedFor } from "../../lib/monetization";
 import {
   getRelatedServices,
-  pickRelated,
   ARTICLE_TYPES,
   CONSULT_SERVICE_ID,
   formatDate,
@@ -28,7 +28,7 @@ interface Props {
 const { service: s } = Astro.props;
 const services = await getServices();
 const consult = services.find((x) => x.id === CONSULT_SERVICE_ID);
-const relatedServices = s.group === "system" ? pickRelated(await getRelatedServices(), `${s.category} ${s.summary ?? ""}`) : [];
+const relatedServices = s.group === "system" ? pickRelatedFor(await getRelatedServices(), `${s.category} ${s.summary ?? ""}`) : [];
 const isConsult = s.id === CONSULT_SERVICE_ID;
 const articles = (await getComparisons()).filter((c) => c.recommendedServiceIds.includes(s.id)).slice(0, 6);
 const vsArticles = (await getVersus())

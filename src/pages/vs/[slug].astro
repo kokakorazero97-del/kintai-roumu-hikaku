@@ -11,9 +11,11 @@ import CtaButton from "../../components/CtaButton.astro";
 import FaqList from "../../components/FaqList.astro";
 import SpecTable from "../../components/SpecTable.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
+import AlternativeCard from "../../components/AlternativeCard.astro";
+import { alternativeFor, relatedForVersus } from "../../lib/monetization";
 import {
   getRelatedServices,
-  pickRelated,
+  monetizedFirst,
   ARTICLE_TYPES,
   CONSULT_SERVICE_ID,
   formatDate,
@@ -38,13 +40,15 @@ interface Props {
 
 const { article: v } = Astro.props;
 const serviceMap = await getServiceMap();
-const services = resolveServices(v.serviceIds, serviceMap);
+const services = monetizedFirst(resolveServices(v.serviceIds, serviceMap));
+// 2 社とも実リンクが無い記事だけ、比較対象とは別のサービスとして第3の選択肢を出す
+const alternative = alternativeFor(services, serviceMap);
 const nameOf = (id: string) => serviceMap.get(id)?.name ?? id;
 const verdicts = v.verdicts.filter((x) => serviceMap.has(x.serviceId));
 const suitable = v.suitableFor.filter((x) => serviceMap.has(x.serviceId));
 // 比較する 2 社に一括比較・相談サービス自体が入っている記事では、相談バナーを重ねて出さない
 const consult = v.serviceIds.includes(CONSULT_SERVICE_ID) ? undefined : serviceMap.get(CONSULT_SERVICE_ID);
-const relatedServices = pickRelated(await getRelatedServices(), services.map((s) => `${s.category} ${s.summary ?? ""}`).join(" "));
+const relatedServices = relatedForVersus(v, await getRelatedServices());
 const isConsultPair = v.serviceIds.includes(CONSULT_SERVICE_ID);
 
 const relatedCompare = rankByServices(await getComparisons(), (c) => c.recommendedServiceIds, v.serviceIds, 4).map(
@@ -115,6 +119,8 @@ const site = (p: string) => new URL(p, Astro.site).toString();
       <SpecTable services={services} highlightFirst={false} />
       <p class="mt-2 text-xs text-slate-500">※ 料金は税込の目安です。周辺機器・決済端末などの費用は別途かかる場合があります。</p>
     </section>
+
+    {alternative && <AlternativeCard service={alternative} comparedNames={services.map((s) => s.name)} />}
 
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">項目別の違い</h2>

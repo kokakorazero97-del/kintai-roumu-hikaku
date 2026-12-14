@@ -1,6 +1,8 @@
 /**
  * 運用ステータス画面のデータ（/ops-stats-7k9x.json と管理画面で共通に使う）。
- * 形は全サイトで同じにする（このファイルは pos-regi-hikaku と kintai-roumu-hikaku で SITE_META 以外同一）。
+ * 形（OpsStats の項目）は全サイトで同じにする。
+ * 掲載記事数（services[].articleCount）は、記事のデータに入っているサービスに加えて、
+ * 記事ページが自動で出す関連サービス枠・第3の選択肢カード（monetization.ts）も数える（実際の出力と一致させる）。
  * 1 サイト目の管理画面は、ほかのサイトの /ops-stats-7k9x.json をブラウザから取得して同じ描画で表示する。
  * 値はすべてビルド時の集計（毎朝の自動デプロイで更新）。
  */
@@ -10,12 +12,19 @@ import {
   consultFallbackFor,
   getComparisons,
   getGuides,
+  getRelatedServices,
   getServices,
   getVersus,
   hasAffiliateLink,
   type ArticleType,
   type Service,
 } from "./data";
+import {
+  alternativeFor,
+  relatedForComparison,
+  relatedForGuide,
+  relatedForVersus,
+} from "./monetization";
 import queueJson from "../../scripts/keywords-queue.json";
 
 /** サイトごとに違う値 */
@@ -100,12 +109,20 @@ export async function buildOpsStats(siteUrl: URL | string | undefined): Promise<
   const origin = new URL(siteUrl ?? "http://localhost/");
   const abs = (path: string) => new URL(path, origin).toString();
   const queue = queueJson as QueueItem[];
-  const [comparisons, versus, guides, services] = await Promise.all([
+  const [comparisons, versus, guides, services, related] = await Promise.all([
     getComparisons(),
     getVersus(),
     getGuides(),
     getServices(),
+    getRelatedServices(),
   ]);
+  const map = new Map(services.map((s) => [s.id, s]));
+  /** 記事ページに実際に出るサービスの id（記事データのサービス＋関連サービス枠＋第3の選択肢カード） */
+  const shownIds = (ids: string[], extra: Service[]) => {
+    const own = ids.map((id) => map.get(id)).filter((s): s is Service => Boolean(s));
+    const alt = alternativeFor(own, map);
+    return [...new Set([...ids, ...extra.map((s) => s.id), ...(alt ? [alt.id] : [])])];
+  };
 
   const articles = [
     ...comparisons.map((c) => ({
@@ -115,7 +132,7 @@ export async function buildOpsStats(siteUrl: URL | string | undefined): Promise<
       tag: c.targetIndustry,
       updatedAt: c.updatedAt,
       auto: Boolean(c.keyword),
-      serviceIds: c.recommendedServiceIds,
+      serviceIds: shownIds(c.recommendedServiceIds, relatedForComparison(c, related)),
     })),
     ...versus.map((v) => ({
       type: "versus" as const,
@@ -124,7 +141,7 @@ export async function buildOpsStats(siteUrl: URL | string | undefined): Promise<
       tag: "2社比較",
       updatedAt: v.updatedAt,
       auto: Boolean(v.keyword),
-      serviceIds: v.serviceIds,
+      serviceIds: shownIds(v.serviceIds, relatedForVersus(v, related)),
     })),
     ...guides.map((g) => ({
       type: "guide" as const,
@@ -133,14 +150,13 @@ export async function buildOpsStats(siteUrl: URL | string | undefined): Promise<
       tag: g.topic,
       updatedAt: g.updatedAt,
       auto: Boolean(g.keyword),
-      serviceIds: g.recommendedServiceIds,
+      serviceIds: shownIds(g.recommendedServiceIds, relatedForGuide(g, related)),
     })),
   ].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt) || a.slug.localeCompare(b.slug));
 
   const typeOf = (q: QueueItem) => (q.articleType ?? "comparison") as ArticleType;
   const count = (status: string) => queue.filter((q) => q.status === status).length;
   const pending = count("pending");
-  const map = new Map(services.map((s) => [s.id, s]));
 
   return {
     version: OPS_STATS_VERSION,

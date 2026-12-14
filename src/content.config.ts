@@ -46,6 +46,8 @@ const services = defineCollection({
     relatedKeywords: z.array(z.string()).default([]),
     /** 任意: 実リンクのボタン文言（リンク先がサービス単体ではなくシリーズの公式サイトになる場合など） */
     ctaLabel: z.string().optional(),
+    /** 実リンクのボタンの直上に出す短い説明（例: 1か月無料トライアル・料金詳細を見る）。マスターの事実と一致する内容だけ。末尾に［PR］を自動で付ける */
+    ctaNote: z.string().optional(),
   }),
 });
 

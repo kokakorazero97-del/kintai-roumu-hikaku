@@ -45,6 +45,230 @@
     "completedAt": "2026-12-13T23:14:11.406Z"
   },
   {
+    "id": "101",
+    "articleType": "versus",
+    "keyword": "KING OF TIME ジョブカン勤怠管理 比較",
+    "serviceIds": [
+      "king-of-time",
+      "jobcan"
+    ],
+    "status": "completed",
+    "slug": "king-of-time-vs-jobcan",
+    "completedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "102",
+    "articleType": "versus",
+    "keyword": "KING OF TIME マネーフォワード クラウド勤怠 比較",
+    "serviceIds": [
+      "king-of-time",
+      "moneyforward-kintai"
+    ],
+    "status": "completed",
+    "slug": "king-of-time-vs-moneyforward-kintai",
+    "completedAt": "2026-12-11T02:50:24.766Z"
+  },
+  {
+    "id": "103",
+    "articleType": "versus",
+    "keyword": "KING OF TIME freee人事労務 比較",
+    "serviceIds": [
+      "king-of-time",
+      "freee-jinji"
+    ],
+    "status": "completed",
+    "slug": "king-of-time-vs-freee-jinji",
+    "completedAt": "2026-12-11T23:18:35.273Z"
+  },
+  {
+    "id": "104",
+    "articleType": "versus",
+    "keyword": "KING OF TIME SmartHR 比較",
+    "serviceIds": [
+      "king-of-time",
+      "smarthr"
+    ],
+    "status": "completed",
+    "slug": "king-of-time-vs-smarthr",
+    "completedAt": "2026-12-12T23:07:40.125Z"
+  },
+  {
+    "id": "200",
+    "articleType": "guide",
+    "keyword": "36協定 残業時間 管理 勤怠システム",
+    "topic": "法改正対応",
+    "subsidy": true,
+    "status": "completed",
+    "slug": "overtime-36-agreement-attendance",
+    "completedAt": "2026-12-11T00:00:00.000Z"
+  },
+  {
+    "id": "201",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 選び方 中小企業",
+    "topic": "選び方",
+    "subsidy": false,
+    "status": "completed",
+    "slug": "kintai-system-selection-smb",
+    "completedAt": "2026-12-11T02:50:28.595Z"
+  },
+  {
+    "id": "202",
+    "articleType": "guide",
+    "keyword": "タイムカード 勤怠管理システム 移行 手順",
+    "topic": "タイムカードからの移行",
+    "subsidy": false,
+    "status": "completed",
+    "slug": "timecard-kintai-system-migration",
+    "completedAt": "2026-12-11T23:18:39.558Z"
+  },
+  {
+    "id": "203",
+    "articleType": "guide",
+    "keyword": "Excel 勤怠管理 システム 移行",
+    "topic": "Excelからの移行",
+    "subsidy": false,
+    "status": "completed",
+    "slug": "kintai-excel-migration",
+    "completedAt": "2026-12-12T23:07:44.375Z"
+  },
+  {
+    "id": "204",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 給与計算ソフト 連携 方法",
+    "topic": "給与計算ソフト連携",
+    "subsidy": false,
+    "status": "completed",
+    "slug": "kintai-kyuyo-renkei-method",
+    "completedAt": "2026-12-13T23:14:23.125Z"
+  },
+  {
+    "id": "086",
+    "keyword": "従業員10名以下 勤怠管理システム 給与計算一体型",
+    "industry": "従業員10名以下",
+    "condition": "給与計算一体型",
+    "status": "pending"
+  },
+  {
+    "id": "038",
+    "keyword": "建設業 勤怠管理システム 直行直帰GPS",
+    "industry": "建設業",
+    "condition": "直行直帰GPS",
+    "status": "pending"
+  },
+  {
+    "id": "097",
+    "keyword": "個人事業主 勤怠管理システム スタッフ1名から",
+    "industry": "個人事業主",
+    "condition": "スタッフ1名から",
+    "status": "pending"
+  },
+  {
+    "id": "089",
+    "keyword": "従業員50名以下 勤怠管理システム 給与計算連携",
+    "industry": "従業員50名以下",
+    "condition": "給与計算連携",
+    "status": "pending"
+  },
+  {
+    "id": "096",
+    "keyword": "中小企業 勤怠管理システム Excelから移行",
+    "industry": "中小企業",
+    "condition": "Excelから移行",
+    "status": "pending"
+  },
+  {
+    "id": "039",
+    "keyword": "建設業 勤怠管理システム 現場ごとの工数管理",
+    "industry": "建設業",
+    "condition": "現場ごとの工数管理",
+    "status": "pending"
+  },
+  {
+    "id": "099",
+    "keyword": "ひとり法人 勤怠管理システム 勤怠と給与をまとめる",
+    "industry": "ひとり法人",
+    "condition": "勤怠と給与をまとめる",
+    "status": "pending"
+  },
+  {
+    "id": "090",
+    "keyword": "従業員50名以下 勤怠管理システム 年末調整",
+    "industry": "従業員50名以下",
+    "condition": "年末調整",
+    "status": "pending"
+  },
+  {
+    "id": "040",
+    "keyword": "建設業 勤怠管理システム 日給月給の給与計算",
+    "industry": "建設業",
+    "condition": "日給月給の給与計算",
+    "status": "pending"
+  },
+  {
+    "id": "098",
+    "keyword": "個人事業主 勤怠管理システム 低コスト",
+    "industry": "個人事業主",
+    "condition": "低コスト",
+    "status": "pending"
+  },
+  {
+    "id": "084",
+    "keyword": "従業員10名以下 勤怠管理システム 無料プラン",
+    "industry": "従業員10名以下",
+    "condition": "無料プラン",
+    "status": "pending"
+  },
+  {
+    "id": "081",
+    "keyword": "スタートアップ 勤怠管理システム 労務手続き電子化",
+    "industry": "スタートアップ",
+    "condition": "労務手続き電子化",
+    "status": "pending"
+  },
+  {
+    "id": "085",
+    "keyword": "従業員10名以下 勤怠管理システム 低コスト",
+    "industry": "従業員10名以下",
+    "condition": "低コスト",
+    "status": "pending"
+  },
+  {
+    "id": "088",
+    "keyword": "従業員30名以下 勤怠管理システム 労務手続き電子化",
+    "industry": "従業員30名以下",
+    "condition": "労務手続き電子化",
+    "status": "pending"
+  },
+  {
+    "id": "042",
+    "keyword": "工務店 勤怠管理システム 少人数",
+    "industry": "工務店",
+    "condition": "少人数",
+    "status": "pending"
+  },
+  {
+    "id": "015",
+    "keyword": "美容室 勤怠管理システム 給与連携",
+    "industry": "美容室",
+    "condition": "給与連携",
+    "status": "pending"
+  },
+  {
+    "id": "035",
+    "keyword": "歯科医院 勤怠管理システム 給与計算連携",
+    "industry": "歯科医院",
+    "condition": "給与計算連携",
+    "status": "pending"
+  },
+  {
+    "id": "067",
+    "keyword": "士業事務所 勤怠管理システム 給与計算連携",
+    "industry": "士業事務所",
+    "condition": "給与計算連携",
+    "status": "pending"
+  },
+  {
     "id": "005",
     "keyword": "飲食店 勤怠管理システム 打刻不正防止",
     "industry": "飲食店",
@@ -112,13 +336,6 @@
     "keyword": "コンビニ 勤怠管理システム アルバイト勤怠",
     "industry": "コンビニ",
     "condition": "アルバイト勤怠",
-    "status": "pending"
-  },
-  {
-    "id": "015",
-    "keyword": "美容室 勤怠管理システム 給与連携",
-    "industry": "美容室",
-    "condition": "給与連携",
     "status": "pending"
   },
   {
@@ -255,13 +472,6 @@
     "status": "pending"
   },
   {
-    "id": "035",
-    "keyword": "歯科医院 勤怠管理システム 給与計算連携",
-    "industry": "歯科医院",
-    "condition": "給与計算連携",
-    "status": "pending"
-  },
-  {
     "id": "036",
     "keyword": "薬局 勤怠管理システム シフト管理",
     "industry": "薬局",
@@ -276,38 +486,10 @@
     "status": "pending"
   },
   {
-    "id": "038",
-    "keyword": "建設業 勤怠管理システム 直行直帰GPS",
-    "industry": "建設業",
-    "condition": "直行直帰GPS",
-    "status": "pending"
-  },
-  {
-    "id": "039",
-    "keyword": "建設業 勤怠管理システム 現場ごとの工数管理",
-    "industry": "建設業",
-    "condition": "現場ごとの工数管理",
-    "status": "pending"
-  },
-  {
-    "id": "040",
-    "keyword": "建設業 勤怠管理システム 日給月給の給与計算",
-    "industry": "建設業",
-    "condition": "日給月給の給与計算",
-    "status": "pending"
-  },
-  {
     "id": "041",
     "keyword": "工務店 勤怠管理システム 直行直帰GPS",
     "industry": "工務店",
     "condition": "直行直帰GPS",
-    "status": "pending"
-  },
-  {
-    "id": "042",
-    "keyword": "工務店 勤怠管理システム 少人数",
-    "industry": "工務店",
-    "condition": "少人数",
     "status": "pending"
   },
   {
@@ -479,13 +661,6 @@
     "status": "pending"
   },
   {
-    "id": "067",
-    "keyword": "士業事務所 勤怠管理システム 給与計算連携",
-    "industry": "士業事務所",
-    "condition": "給与計算連携",
-    "status": "pending"
-  },
-  {
     "id": "068",
     "keyword": "税理士事務所 勤怠管理システム 繁忙期の残業管理",
     "industry": "税理士事務所",
@@ -577,13 +752,6 @@
     "status": "pending"
   },
   {
-    "id": "081",
-    "keyword": "スタートアップ 勤怠管理システム 労務手続き電子化",
-    "industry": "スタートアップ",
-    "condition": "労務手続き電子化",
-    "status": "pending"
-  },
-  {
     "id": "082",
     "keyword": "NPO法人 勤怠管理システム 低コスト",
     "industry": "NPO法人",
@@ -598,52 +766,10 @@
     "status": "pending"
   },
   {
-    "id": "084",
-    "keyword": "従業員10名以下 勤怠管理システム 無料プラン",
-    "industry": "従業員10名以下",
-    "condition": "無料プラン",
-    "status": "pending"
-  },
-  {
-    "id": "085",
-    "keyword": "従業員10名以下 勤怠管理システム 低コスト",
-    "industry": "従業員10名以下",
-    "condition": "低コスト",
-    "status": "pending"
-  },
-  {
-    "id": "086",
-    "keyword": "従業員10名以下 勤怠管理システム 給与計算一体型",
-    "industry": "従業員10名以下",
-    "condition": "給与計算一体型",
-    "status": "pending"
-  },
-  {
     "id": "087",
     "keyword": "従業員30名以下 勤怠管理システム 低コスト",
     "industry": "従業員30名以下",
     "condition": "低コスト",
-    "status": "pending"
-  },
-  {
-    "id": "088",
-    "keyword": "従業員30名以下 勤怠管理システム 労務手続き電子化",
-    "industry": "従業員30名以下",
-    "condition": "労務手続き電子化",
-    "status": "pending"
-  },
-  {
-    "id": "089",
-    "keyword": "従業員50名以下 勤怠管理システム 給与計算連携",
-    "industry": "従業員50名以下",
-    "condition": "給与計算連携",
-    "status": "pending"
-  },
-  {
-    "id": "090",
-    "keyword": "従業員50名以下 勤怠管理システム 年末調整",
-    "industry": "従業員50名以下",
-    "condition": "年末調整",
     "status": "pending"
   },
   {
@@ -682,87 +808,11 @@
     "status": "pending"
   },
   {
-    "id": "096",
-    "keyword": "中小企業 勤怠管理システム Excelから移行",
-    "industry": "中小企業",
-    "condition": "Excelから移行",
-    "status": "pending"
-  },
-  {
-    "id": "097",
-    "keyword": "個人事業主 勤怠管理システム スタッフ1名から",
-    "industry": "個人事業主",
-    "condition": "スタッフ1名から",
-    "status": "pending"
-  },
-  {
-    "id": "098",
-    "keyword": "個人事業主 勤怠管理システム 低コスト",
-    "industry": "個人事業主",
-    "condition": "低コスト",
-    "status": "pending"
-  },
-  {
-    "id": "099",
-    "keyword": "ひとり法人 勤怠管理システム 勤怠と給与をまとめる",
-    "industry": "ひとり法人",
-    "condition": "勤怠と給与をまとめる",
-    "status": "pending"
-  },
-  {
     "id": "100",
     "keyword": "多店舗展開の会社 勤怠管理システム 店舗別集計",
     "industry": "多店舗展開の会社",
     "condition": "店舗別集計",
     "status": "pending"
-  },
-  {
-    "id": "101",
-    "articleType": "versus",
-    "keyword": "KING OF TIME ジョブカン勤怠管理 比較",
-    "serviceIds": [
-      "king-of-time",
-      "jobcan"
-    ],
-    "status": "completed",
-    "slug": "king-of-time-vs-jobcan",
-    "completedAt": "2026-12-11T00:00:00.000Z"
-  },
-  {
-    "id": "102",
-    "articleType": "versus",
-    "keyword": "KING OF TIME マネーフォワード クラウド勤怠 比較",
-    "serviceIds": [
-      "king-of-time",
-      "moneyforward-kintai"
-    ],
-    "status": "completed",
-    "slug": "king-of-time-vs-moneyforward-kintai",
-    "completedAt": "2026-12-11T02:50:24.766Z"
-  },
-  {
-    "id": "103",
-    "articleType": "versus",
-    "keyword": "KING OF TIME freee人事労務 比較",
-    "serviceIds": [
-      "king-of-time",
-      "freee-jinji"
-    ],
-    "status": "completed",
-    "slug": "king-of-time-vs-freee-jinji",
-    "completedAt": "2026-12-11T23:18:35.273Z"
-  },
-  {
-    "id": "104",
-    "articleType": "versus",
-    "keyword": "KING OF TIME SmartHR 比較",
-    "serviceIds": [
-      "king-of-time",
-      "smarthr"
-    ],
-    "status": "completed",
-    "slug": "king-of-time-vs-smarthr",
-    "completedAt": "2026-12-12T23:07:40.125Z"
   },
   {
     "id": "105",
@@ -771,28 +821,6 @@
     "serviceIds": [
       "jobcan",
       "moneyforward-kintai"
-    ],
-    "status": "pending",
-    "attempts": 1,
-    "lastError": "マスターデータに無い表現: 多くの企業に導入"
-  },
-  {
-    "id": "106",
-    "articleType": "versus",
-    "keyword": "ジョブカン勤怠管理 freee人事労務 比較",
-    "serviceIds": [
-      "jobcan",
-      "freee-jinji"
-    ],
-    "status": "pending"
-  },
-  {
-    "id": "107",
-    "articleType": "versus",
-    "keyword": "ジョブカン勤怠管理 SmartHR 比較",
-    "serviceIds": [
-      "jobcan",
-      "smarthr"
     ],
     "status": "pending"
   },
@@ -817,6 +845,26 @@
     "status": "pending"
   },
   {
+    "id": "106",
+    "articleType": "versus",
+    "keyword": "ジョブカン勤怠管理 freee人事労務 比較",
+    "serviceIds": [
+      "jobcan",
+      "freee-jinji"
+    ],
+    "status": "pending"
+  },
+  {
+    "id": "107",
+    "articleType": "versus",
+    "keyword": "ジョブカン勤怠管理 SmartHR 比較",
+    "serviceIds": [
+      "jobcan",
+      "smarthr"
+    ],
+    "status": "pending"
+  },
+  {
     "id": "110",
     "articleType": "versus",
     "keyword": "freee人事労務 SmartHR 比較",
@@ -827,54 +875,68 @@
     "status": "pending"
   },
   {
-    "id": "200",
+    "id": "221",
     "articleType": "guide",
-    "keyword": "36協定 残業時間 管理 勤怠システム",
-    "topic": "法改正対応",
-    "subsidy": true,
-    "status": "completed",
-    "slug": "overtime-36-agreement-attendance",
-    "completedAt": "2026-12-11T00:00:00.000Z"
+    "keyword": "勤怠管理システム導入と給与計算代行 どちらを選ぶ 比較",
+    "topic": "給与計算代行との比較",
+    "subsidy": false,
+    "status": "pending"
   },
   {
-    "id": "201",
+    "id": "222",
     "articleType": "guide",
-    "keyword": "勤怠管理システム 選び方 中小企業",
-    "topic": "選び方",
+    "keyword": "勤怠管理システムと会計ソフト 同時導入 メリット",
+    "topic": "会計ソフトとの同時導入",
     "subsidy": false,
-    "status": "completed",
-    "slug": "kintai-system-selection-smb",
-    "completedAt": "2026-12-11T02:50:28.595Z"
+    "status": "pending"
   },
   {
-    "id": "202",
+    "id": "223",
     "articleType": "guide",
-    "keyword": "タイムカード 勤怠管理システム 移行 手順",
-    "topic": "タイムカードからの移行",
+    "keyword": "建設業 勤怠管理 現場管理 安全書類 効率化",
+    "topic": "建設業の勤怠・現場管理",
     "subsidy": false,
-    "status": "completed",
-    "slug": "timecard-kintai-system-migration",
-    "completedAt": "2026-12-11T23:18:39.558Z"
+    "status": "pending"
   },
   {
-    "id": "203",
+    "id": "224",
     "articleType": "guide",
-    "keyword": "Excel 勤怠管理 システム 移行",
-    "topic": "Excelからの移行",
+    "keyword": "個人事業主 創業期 バックオフィス効率化 勤怠 給与 会計",
+    "topic": "創業期のバックオフィス",
     "subsidy": false,
-    "status": "completed",
-    "slug": "kintai-excel-migration",
-    "completedAt": "2026-12-12T23:07:44.375Z"
+    "status": "pending"
   },
   {
-    "id": "204",
+    "id": "225",
     "articleType": "guide",
-    "keyword": "勤怠管理システム 給与計算ソフト 連携 方法",
-    "topic": "給与計算ソフト連携",
+    "keyword": "会社設立後 最初にやる 勤怠管理 給与計算の準備",
+    "topic": "会社設立後の労務準備",
     "subsidy": false,
-    "status": "completed",
-    "slug": "kintai-kyuyo-renkei-method",
-    "completedAt": "2026-12-13T23:14:23.125Z"
+    "status": "pending"
+  },
+  {
+    "id": "226",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 選定 外注 相談先の選び方",
+    "topic": "システム選定の進め方",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "227",
+    "articleType": "guide",
+    "keyword": "給与計算 アウトソーシング 勤怠データの渡し方",
+    "topic": "給与計算代行",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "228",
+    "articleType": "guide",
+    "keyword": "Excel勤怠管理 脱却 独自システム開発とクラウド勤怠 比較",
+    "topic": "システム移行",
+    "subsidy": false,
+    "status": "pending"
   },
   {
     "id": "205",

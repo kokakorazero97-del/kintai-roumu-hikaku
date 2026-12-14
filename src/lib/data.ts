@@ -12,10 +12,21 @@ export const SITE_SHORT_NAME = "勤怠・労務システム比較";
  */
 export const CONSULT_SERVICE_ID = "";
 
-/** 表示順（priority 昇順）に並べたサービス一覧 */
+/**
+ * 表示順に並べたサービス一覧: 比較対象（system）→ 関連サービス、その中で実リンク設定済み → priority 昇順。
+ * 実リンクのあるサービスが比較表・サービス一覧の先頭に来る（掲載順の考え方は比較表の下に明記している）
+ */
 export async function getServices(): Promise<Service[]> {
   const entries = await getCollection("services");
-  return entries.map((e) => e.data).sort((a, b) => a.priority - b.priority);
+  const groupRank = (s: Service) => (s.group === "related" ? 1 : 0);
+  return entries
+    .map((e) => e.data)
+    .sort(
+      (a, b) =>
+        groupRank(a) - groupRank(b) ||
+        Number(hasAffiliateLink(b)) - Number(hasAffiliateLink(a)) ||
+        a.priority - b.priority,
+    );
 }
 
 /** 比較対象のシステム（比較表・サービス一覧・記事の推薦に使う） */
@@ -26,19 +37,6 @@ export async function getSystemServices(): Promise<Service[]> {
 /** 比較対象ではない関連サービス（給与計算代行・会計ソフト・会社設立など） */
 export async function getRelatedServices(): Promise<Service[]> {
   return (await getServices()).filter((s) => s.group === "related");
-}
-
-/**
- * 記事・ページの文脈（タイトル・キーワード・業種など）に合う関連サービスを選ぶ。
- * relatedKeywords のどれかが文脈に含まれるものを、マッチしたキーワードの数が多い順（同数は表示順）に limit 件まで
- */
-export function pickRelated(related: Service[], context: string, limit = 2): Service[] {
-  return related
-    .map((s, i) => ({ s, i, hits: s.relatedKeywords.filter((k) => context.includes(k)).length }))
-    .filter((x) => x.hits > 0)
-    .sort((a, b) => b.hits - a.hits || a.i - b.i)
-    .slice(0, limit)
-    .map((x) => x.s);
 }
 
 export async function getServiceMap(): Promise<Map<string, Service>> {
