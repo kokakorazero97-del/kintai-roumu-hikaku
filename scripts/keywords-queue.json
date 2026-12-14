@@ -147,7 +147,9 @@
     "keyword": "従業員10名以下 勤怠管理システム 給与計算一体型",
     "industry": "従業員10名以下",
     "condition": "給与計算一体型",
-    "status": "pending"
+    "status": "completed",
+    "slug": "employee-under-10-payroll-attendance-integration",
+    "completedAt": "2026-12-14T01:21:47.313Z"
   },
   {
     "id": "038",
@@ -822,7 +824,9 @@
       "jobcan",
       "moneyforward-kintai"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "jobcan-vs-moneyforward-kintai",
+    "completedAt": "2026-12-14T01:21:55.593Z"
   },
   {
     "id": "108",
@@ -880,7 +884,9 @@
     "keyword": "勤怠管理システム導入と給与計算代行 どちらを選ぶ 比較",
     "topic": "給与計算代行との比較",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-vs-kyuyokeisan-daiko",
+    "completedAt": "2026-12-14T01:21:59.144Z"
   },
   {
     "id": "222",
