@@ -1,0 +1,90 @@
+---
+/**
+ * プライバシーポリシー。
+ * 当サイトの実際の作り（自前のアクセス解析・フォーム・会員機能なし、ASP のリンクと計測ピクセルあり、
+ * Cloudflare Pages で配信）に合わせて書く。仕組みを変えたら（解析ツールの追加など）ここも直すこと。
+ */
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { SITE_NAME } from "../lib/data";
+
+const updatedAt = "2026年12月14日";
+---
+
+<BaseLayout
+  title="プライバシーポリシー"
+  description={`${SITE_NAME}における利用者情報の取り扱い（アフィリエイトプログラムによる Cookie の利用など）について説明します。`}
+>
+  <nav class="mb-4 text-xs text-slate-500" aria-label="パンくずリスト">
+    <a href="/" class="hover:underline">トップ</a> › <span>プライバシーポリシー</span>
+  </nav>
+  <article class="max-w-3xl space-y-6 text-sm leading-relaxed text-slate-700">
+    <h1 class="text-2xl font-bold text-slate-900 sm:text-3xl">プライバシーポリシー</h1>
+    <p>{SITE_NAME}（以下「当サイト」）における、利用者の情報の取り扱いについて説明します。</p>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900">1. 当サイトが取得する情報</h2>
+      <p>
+        当サイトには、問い合わせフォーム・会員登録・コメント機能はなく、氏名・メールアドレスなどの個人情報を入力していただくことはありません。
+        また、当サイト独自のアクセス解析ツールは使用していません。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900">2. アフィリエイトプログラムと Cookie について</h2>
+      <p>
+        当サイトは、A8.net（株式会社ファンコミュニケーションズ）のアフィリエイトプログラムに参加しています。
+        記事内の［PR］と表示したリンクやボタンから掲載サービスのサイトへ移動すると、成果の計測のため、A8.net が Cookie などを利用して、
+        どのサイトのどのリンクから移動したかといった情報を取得することがあります。また、広告の表示回数を計測するため、ページ内に A8.net の計測用の画像（1×1 ピクセルの画像）が含まれています。
+      </p>
+      <p>
+        これらの情報は A8.net のプライバシーポリシーに基づいて取り扱われ、当サイトが氏名・連絡先など利用者個人を特定できる情報を受け取ることはありません。
+        詳しくは、同社のプライバシーポリシーをご確認ください。
+      </p>
+      <ul class="list-disc space-y-1 pl-5">
+        <li><a href="https://www.fancs.com/privacypolicy" target="_blank" rel="noopener" class="text-brand-700 underline">株式会社ファンコミュニケーションズ（A8.net）のプライバシーポリシー</a></li>
+      </ul>
+      <p>
+        なお、［PR］の表示がない「公式サイトを見る」などのリンクは、広告ではない通常のリンクで、計測は行っていません。Cookie は、ブラウザの設定で無効にしたり削除したりできます。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900">3. サーバーのアクセス記録について</h2>
+      <p>
+        当サイトは Cloudflare, Inc. のサービス（Cloudflare Pages）で配信しています。配信やセキュリティ対策のため、Cloudflare が IP アドレス・ブラウザの種類・閲覧日時などのアクセス記録を処理することがあります。
+        詳しくは <a href="https://www.cloudflare.com/ja-jp/privacypolicy/" target="_blank" rel="noopener" class="text-brand-700 underline">Cloudflare のプライバシーポリシー</a> をご確認ください。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900">4. 運営のためのツールについて</h2>
+      <p>
+        当サイトの運営者は、検索結果での表示状況（検索キーワードごとの表示回数・クリック数など）を把握するため、Google Search Console のデータを、運営者本人の Google アカウントの許可のもとで読み取り専用で取得しています。
+        このデータは検索結果全体の集計値で、利用者個人を特定できる情報は含まれません。取得したデータは当サイトの改善のためだけに使い、第三者に提供することはありません。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900">5. 免責事項</h2>
+      <p>
+        当サイトの料金・機能などの情報は、各サービスの公開情報をもとに掲載していますが、正確性・最新性を保証するものではありません。
+        お申し込みの前に、必ず各サービスの公式サイトで最新の情報をご確認ください。
+      </p>
+      <p>
+        勤怠管理・労務・給与計算に関する記事は、一般的な情報の提供を目的としたもので、個別の事案についての法的な助言ではありません。
+        労働基準法・社会保険・税などの法令や制度、割増賃金の率、各種手続きの期限などは改正されることがあります。実際の運用にあたっては、厚生労働省・日本年金機構・国税庁などの公的機関の最新の情報をご確認のうえ、必要に応じて社会保険労務士・税理士などの専門家にご相談ください。
+      </p>
+      <p>
+        当サイトからリンクしている外部サイトでのお申し込み・ご契約、およびそれに関するトラブルについては、各サービスの提供事業者との間で解決していただくものとし、当サイトは責任を負いかねます。
+        当サイトの情報を利用したことによって生じた損害についても、当サイトは責任を負いかねます。
+      </p>
+    </section>
+
+    <section class="space-y-2">
+      <h2 class="text-lg font-bold text-slate-900">6. このポリシーの変更</h2>
+      <p>このポリシーの内容は、必要に応じて予告なく変更することがあります。変更後の内容は、このページに掲載した時点から適用します。</p>
+    </section>
+
+    <p class="text-xs text-slate-500">制定日・最終更新日: {updatedAt}</p>
+  </article>
+</BaseLayout>
