@@ -2,7 +2,6 @@
 /**
  * GitHub Actions の日次レポート。
  * - $GITHUB_STEP_SUMMARY に Markdown 表で「今回生成した記事」「公開済み総数」「キュー残り」を書く
- * - `--discord` を付けると、同じ内容を環境変数 DISCORD_WEBHOOK_URL の Discord Webhook に送る（未設定なら何もしない）
  * - `--line` を付けると、要約を LINE（scripts/notify-line.mjs。環境変数 LINE_CHANNEL_ACCESS_TOKEN / LINE_USER_ID）に 1 通送る（未設定なら何もしない）
  *
  * 入力（環境変数。すべて任意）:
@@ -177,24 +176,6 @@ function toMarkdown(r) {
   return lines.join("\n");
 }
 
-/** Discord は Markdown の表を描けないので箇条書きにする（2000 文字まで） */
-function toDiscord(r) {
-  const icon = r.status === "success" ? "✅" : r.status === "unknown" ? "ℹ️" : "❌";
-  const lines = [
-    `**${icon} 勤怠・労務システム比較 日次レポート（${r.date}）**`,
-    `・実行結果: ${r.status}`,
-    `・今回生成: ${r.generated.length} 本`,
-    `・公開済み総数: ${r.published} 本`,
-    `・キュー残り: ${r.pending} 件（あと約 ${r.daysLeft} 日分）／失敗 ${r.failed} 件`,
-    `・タイプ別（公開済み / 残り）: ${r.byType.map((t) => `${t.label} ${t.published}/${t.pending}`).join("、")}`,
-  ];
-  for (const g of r.generated) lines.push(`　- [${typeLabel(g.type)}] ${g.title}\n　  <${articleUrl(g)}>`);
-  for (const e of r.errors) lines.push(`　⚠ ${e.keyword}: ${String(e.error).slice(0, 120)}`);
-  if (r.runUrl) lines.push(`実行ログ: <${r.runUrl}>`);
-  const text = lines.join("\n");
-  return text.length > 1950 ? `${text.slice(0, 1950)}…` : text;
-}
-
 async function main() {
   const r = await collect();
 
@@ -206,33 +187,13 @@ async function main() {
     return;
   }
 
-  // 既定: Markdown を標準出力と $GITHUB_STEP_SUMMARY に書く
-  if (!process.argv.includes("--discord")) {
-    const md = toMarkdown(r);
-    console.log(md);
-    if (process.env.GITHUB_STEP_SUMMARY) {
-      await appendFile(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
-    }
-    return;
+  // 既定: Markdown を標準出力と $GITHUB_STEP_SUMMARY に書く（通知は LINE のみ。Discord は 2026-12-14 に廃止）
+  const md = toMarkdown(r);
+  console.log(md);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, `${md}\n`);
   }
 
-  // --discord: 同じ内容を Discord Webhook に送る
-  const webhook = process.env.DISCORD_WEBHOOK_URL;
-  if (!webhook) {
-    console.log("DISCORD_WEBHOOK_URL が未設定のため、Discord への送信はスキップします。");
-    return;
-  }
-  try {
-    const res = await fetch(webhook, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ content: toDiscord(r), allowed_mentions: { parse: [] } }),
-    });
-    if (res.ok) console.log("Discord に送信しました。");
-    else console.warn(`::warning::Discord への送信に失敗しました（HTTP ${res.status}）`);
-  } catch (e) {
-    console.warn(`::warning::Discord への送信に失敗しました: ${e.message}`);
-  }
 }
 
 main().catch((e) => {

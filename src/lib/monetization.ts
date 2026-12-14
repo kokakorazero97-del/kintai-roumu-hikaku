@@ -35,7 +35,7 @@ const RELATED_RULES: { name: string; pattern: RegExp; ids: string[] }[] = [
 /** どのルールにも当てはまらないとき（給与連携・労務効率化・一般的な勤怠の記事） */
 const DEFAULT_RELATED_IDS = ["emeao-payroll", "mf-kaikei"];
 /** 第3の選択肢として紹介する、給与・会計とまとめて使える勤怠管理システム */
-export const ALTERNATIVE_SERVICE_ID = "moneyforward-kintai";
+const ALTERNATIVE_SERVICE_ID = "moneyforward-kintai";
 
 /**
  * 文脈に合う関連サービスを limit 件（既定 2 件）選ぶ。

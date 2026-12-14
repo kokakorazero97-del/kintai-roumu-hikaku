@@ -18,7 +18,9 @@ Astro（完全静的生成）＋ Tailwind CSS で作り、GitHub Actions が毎�
 | `src/pages/service/[id].astro` | 各サービスのレビューページ |
 | `scripts/generate-content.mjs` | キューの pending から記事タイプごとに 1 件ずつ順番に（ラウンドロビン）3 件選び、Gemini で記事 JSON を生成 |
 | `scripts/keywords-queue.json` | 生成待ちキーワード。`articleType`（`comparison` / `versus` / `guide`。未指定は comparison）、versus は `serviceIds`、guide は `topic`・`subsidy` を持つ |
-| `.github/workflows/auto-update.yml` | 毎日 7:15（JST）に生成 → lint → ビルド確認 → commit & push |
+| `.github/workflows/auto-update.yml` | 毎日 7:15（JST）に生成 → lint → ビルド確認（`verify-dist.mjs` を含む）→ 最新を取り込んで commit & push → デプロイ → LINE 通知 |
+| `scripts/verify-dist.mjs` | `npm run build` の最後に dist を検証（`href="#"`・計測ピクセルの重複・収益導線ゼロの記事・［PR］表記・404 ページ）。両サイトで同一ファイル |
+| `src/pages/404.astro` | 存在しない URL のページ（HTTP 404・noindex）。無いと Cloudflare Pages がトップを HTTP 200 で返す |
 
 ## 開発
 
@@ -83,11 +85,11 @@ Cloudflare のアカウント ID はワークフローの `env` に直接書い�
   - ビルド時の集計なので、毎朝の自動デプロイで更新される。
   - `noindex, nofollow` を出し、`astro.config.mjs` の sitemap `filter` でサイトマップから外している。サイト内からはリンクしていない（robots.txt にも書かない。書くと URL が知られるため）。URL を知っていればだれでも開ける点に注意。
 - 日次レポート（`scripts/daily-report.mjs`）: 毎朝の実行（と手動実行）の最後に、GitHub Actions の実行サマリーへ「今回生成した記事」「公開済み総数」「キュー残り」を表で出す。途中で失敗しても出す。
-- Discord 通知（任意）: Secrets に `DISCORD_WEBHOOK_URL` を登録すると、同じ内容を Discord にも送る。未登録ならそのステップはスキップされる。
+- 通知は LINE のみ（Secrets の `LINE_CHANNEL_ACCESS_TOKEN` / `LINE_USER_ID`）。Discord 通知は 2026-12-14 に廃止した。
 
 ## 運用メモ
 
 - 5 社（KING OF TIME / ジョブカン勤怠管理 / マネーフォワード クラウド勤怠 / freee人事労務 / SmartHR）の料金・機能は 2026-12-11 に各公式サイトで確認した内容（`priceCheckedAt`）。値上げ・改定があればマスター JSON だけを直す。
-- 現在は全社が仮枠（`affiliateUrl: "#"`）。ボタンは「実リンク → 一括比較・相談案件（`fallbackServiceId` / `CONSULT_SERVICE_ID`）→ 公式サイト（`officialUrl`。PR 表記・計測ピクセルなし）→ 自サイトのレビュー」の順で決まり、`href="#"` は出さない（`CtaButton.astro`）。ASP 提携が決まったら `affiliateUrl`（と `trackingPixelUrl`）を差し替える。比較・相談系の案件を登録したら `src/lib/data.ts` と `scripts/generate-content.mjs` の `CONSULT_SERVICE_ID` にその id を入れる。
+- 実リンク（`affiliateUrl`）があるのは、マネーフォワード クラウド勤怠・マネーフォワード クラウド会計・弥生の2サービス・EMEAO!（給与計算代行）・発注ナビ・Masse の 7 件（2026-12-14 時点）。KING OF TIME・ジョブカン・freee人事労務・SmartHR は仮枠（`affiliateUrl: "#"`）。ボタンは「実リンク → 一括比較・相談案件（`fallbackServiceId` / `CONSULT_SERVICE_ID`）→ 公式サイト（`officialUrl`。PR 表記・計測ピクセルなし）→ 自サイトのレビュー」の順で決まり、`href="#"` は出さない（`CtaButton.astro`）。ASP 提携が決まったら `affiliateUrl`（と `trackingPixelUrl`）を差し替える。比較・相談系の案件を登録したら `src/lib/data.ts` と `scripts/generate-content.mjs` の `CONSULT_SERVICE_ID` にその id を入れる。
 - A8.net の計測ピクセル（`trackingPixelUrl`）は、同じページに CTA ボタンが何個あっても 1 回だけ出力する（`CtaButton.astro` が `Astro.locals` で出力済みを記録）。
 - ステルスマーケティング規制（景品表示法）に合わせて、全ページのヘッダー・フッターと記事冒頭に広告（PR）表記を出している。

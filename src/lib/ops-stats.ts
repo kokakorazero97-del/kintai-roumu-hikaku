@@ -28,7 +28,7 @@ import {
 import queueJson from "../../scripts/keywords-queue.json";
 
 /** サイトごとに違う値 */
-export const SITE_META = {
+const SITE_META = {
   id: "kintai",
   repo: "kokakorazero97-del/kintai-roumu-hikaku",
   /** 毎朝の自動生成・デプロイの時刻（日本時間） */
@@ -36,7 +36,7 @@ export const SITE_META = {
 };
 
 /** データ形式のバージョン（項目を変えたら上げる。管理画面はこれを見て古い JSON を判定できる） */
-export const OPS_STATS_VERSION = 1;
+const OPS_STATS_VERSION = 1;
 export const ARTICLES_PER_DAY = 3;
 const DAY_MS = 24 * 60 * 60 * 1000;
 

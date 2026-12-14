@@ -8,6 +8,10 @@
  * 1. 全ページ: href="#"（死んだリンク）が 0 件
  * 2. 全ページ: 同じ計測ピクセル（1x1 画像）が 1 ページに 2 回以上出ていない
  * 3. 公開記事（/compare/・/vs/・/guide/ の各記事）: 実アフィリエイトリンク（マスターデータの affiliateUrl）が 1 件以上あり、［PR］表記がある
+ * 4. 404.html がある（無いと Cloudflare Pages が存在しない URL にトップページを HTTP 200 で返す＝ソフト404）。
+ *    noindex で、アフィリエイトリンク・計測ピクセルを含まない
+ *
+ * このファイルは pos-regi-hikaku と kintai-roumu-hikaku で同一（片方を直したらもう片方にもコピーする）。
  */
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
@@ -60,6 +64,22 @@ for (const file of pages) {
   }
 }
 
+// 404 ページ
+const notFound = path.join(DIST, "404.html");
+let notFoundHtml = "";
+try {
+  notFoundHtml = readFileSync(notFound, "utf8");
+} catch {
+  errors.push("404.html がありません（src/pages/404.astro）。存在しない URL がトップページを HTTP 200 で返します");
+}
+if (notFoundHtml) {
+  if (!/<meta name="robots" content="noindex/.test(notFoundHtml)) errors.push("404.html: noindex がありません");
+  if (affiliateUrls.some((u) => notFoundHtml.includes(`href="${u.replace(/&/g, "&amp;")}"`) || notFoundHtml.includes(`href="${u}"`)))
+    errors.push("404.html: アフィリエイトリンクを置かないこと");
+  if (pixelUrls.some((u) => notFoundHtml.includes(u.replace(/&/g, "&amp;")) || notFoundHtml.includes(u)))
+    errors.push("404.html: 計測ピクセルを置かないこと");
+}
+
 const withLink = articles.filter((a) => a.links > 0).length;
 const rate = articles.length ? Math.round((withLink / articles.length) * 1000) / 10 : 100;
 console.log(
@@ -71,4 +91,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✓ href=\"#\" 0 件・計測ピクセルの重複 0 件・収益導線ゼロの記事 0 本");
+console.log("✓ href=\"#\" 0 件・計測ピクセルの重複 0 件・収益導線ゼロの記事 0 本・404 ページあり");
