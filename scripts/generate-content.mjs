@@ -154,7 +154,7 @@ ${COMMON_RULES}
 ${recommendRule(services, "3〜4")}
 - serviceReasons は recommendedServiceIds のすべての id について、この業種・悩みに向けたおすすめ理由を 2〜3 文で書く。
 - slug は記事内容を表す英小文字・数字・ハイフンのみの短い文字列（例: restaurant-shift）。
-- title はキーワードを自然に含め 32〜45 文字程度。metaDescription は 90〜120 文字。
+- title はキーワードを自然に含め 32〜45 文字程度。metaDescription は 90〜120 文字。タイトルや説明に「おすすめN選」と書くときは、N を recommendedServiceIds の件数と必ず一致させる（数が合わない記事は不採用）。
 - introText は 200〜300 文字。読者の悩みに共感し、記事で分かることを示す。
 - customComparisonPoints は「${item.industry}が${item.condition}の観点でシステムを選ぶポイント」を 3〜4 件（title は 30 文字以内、description は 100〜160 文字）。
 - faqs は検索ユーザーが実際に疑問に思う質問を 4〜5 件（answer は 80〜160 文字）。
@@ -391,7 +391,9 @@ const GUARDED_PHRASES = [
   "多くの企業に導入",
   "多くの企業が導入",
   "多くの企業で利用",
-  "多くの企業から",
+  "多くの企業",
+  "選ばれている",
+  "人気の",
   "業界トップ",
   "トップシェア",
   "高いシェア",
@@ -573,6 +575,10 @@ function checkArticle(article, type, services) {
   const ids = new Set(type.servicesIn(article));
   const invented = findInventedPhrases(article, services.filter((s) => ids.has(s.id)));
   if (invented.length) problems.push(`マスターデータに無い表現: ${invented.join(", ")}`);
+  // タイトルの「おすすめN選」と、実際に紹介しているサービスの数が合っているか
+  const n = Number((String(article.title ?? "").match(/(\d+)選/) ?? [])[1]);
+  const listed = (article.recommendedServiceIds ?? []).length;
+  if (n && listed && n !== listed) problems.push(`タイトルの「${n}選」と紹介しているサービスの数（${listed}）が違う`);
   // 助成金・法改正の記事は「最新の要件・金額は公式・管轄機関・専門家に確認」の旨が必須（手で直した記事も確認する）
   if (article.subsidy && !/公式/.test(`${article.introText ?? ""}${article.conclusionText ?? ""}`)) {
     problems.push("助成金・法改正の記事に「最新の要件・金額は公式サイトなどで確認」の旨がない");
