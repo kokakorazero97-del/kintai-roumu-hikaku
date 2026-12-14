@@ -178,7 +178,9 @@
     "keyword": "建設業 勤怠管理システム 直行直帰GPS",
     "industry": "建設業",
     "condition": "直行直帰GPS",
-    "status": "pending"
+    "status": "completed",
+    "slug": "construction-gps-attendance",
+    "completedAt": "2026-12-14T23:32:52.654Z"
   },
   {
     "id": "097",
@@ -846,7 +848,9 @@
       "moneyforward-kintai",
       "freee-jinji"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "moneyforward-kintai-vs-freee-jinji",
+    "completedAt": "2026-12-14T23:32:56.013Z"
   },
   {
     "id": "109",
@@ -894,7 +898,9 @@
     "keyword": "建設業 勤怠管理 現場管理 安全書類 効率化",
     "topic": "建設業の勤怠・現場管理",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "construction-kintai-efficiency",
+    "completedAt": "2026-12-14T23:33:00.249Z"
   },
   {
     "id": "225",
