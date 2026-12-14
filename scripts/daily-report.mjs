@@ -23,6 +23,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SITE = (process.env.SITE_URL || "https://kintai-roumu-hikaku.pages.dev").replace(/\/$/, "");
 const ARTICLES_PER_DAY = 3;
 const SITE_NAME = "勤怠・労務システム比較";
+/** 尽きても補充しない記事タイプ（運営方針: 2社比較は尽きたら増やさず、枠を業種別比較・ガイドに回す） */
+const NO_REFILL_TYPES = ["2社比較"];
 /** 統合管理画面（全サイト共通。1 サイト目にある） */
 const DASHBOARD_URL = "https://pos-regi-hikaku.pages.dev/ops-dashboard-7k9x/";
 /** 記事タイプ（キューの articleType。未指定は comparison） */
@@ -120,8 +122,10 @@ function toLine(r) {
     `■ キーワード残り: 約 ${r.daysLeft} 日分（${r.pending} 件）`,
     `　${r.byType.map((t, i) => `${t.label} ${t.pending}件・${r.typeDays[i]}日`).join(" / ")}`,
   ];
-  const soon = r.byType.filter((t, i) => t.pending > 0 && r.typeDays[i] < 14).map((t) => t.label);
+  const soon = r.byType.filter((t, i) => t.pending > 0 && r.typeDays[i] < 14 && !NO_REFILL_TYPES.includes(t.label)).map((t) => t.label);
   if (soon.length) lines.push(`　⚠️ 14日以内に尽きる: ${soon.join("・")}（補充が必要）`);
+  const ending = r.byType.filter((t) => NO_REFILL_TYPES.includes(t.label) && t.pending <= ARTICLES_PER_DAY * 14).map((t) => t.label);
+  if (ending.length) lines.push(`　ℹ️ ${ending.join("・")}は尽きたら補充せず、枠を他のタイプに回します（方針どおり）`);
   if (r.errors.length || r.retrying.length || r.failed || !ok) {
     lines.push("", "■ エラー・注意");
     if (r.status !== "success") lines.push(`・ワークフローが ${r.status} で終了しました。実行ログを確認してください`);

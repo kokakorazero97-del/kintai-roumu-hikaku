@@ -152,6 +152,28 @@
     "completedAt": "2026-12-14T01:21:47.313Z"
   },
   {
+    "id": "105",
+    "articleType": "versus",
+    "keyword": "ジョブカン勤怠管理 マネーフォワード クラウド勤怠 比較",
+    "serviceIds": [
+      "jobcan",
+      "moneyforward-kintai"
+    ],
+    "status": "completed",
+    "slug": "jobcan-vs-moneyforward-kintai",
+    "completedAt": "2026-12-14T01:21:55.593Z"
+  },
+  {
+    "id": "221",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム導入と給与計算代行 どちらを選ぶ 比較",
+    "topic": "給与計算代行との比較",
+    "subsidy": false,
+    "status": "completed",
+    "slug": "kintai-vs-kyuyokeisan-daiko",
+    "completedAt": "2026-12-14T01:21:59.144Z"
+  },
+  {
     "id": "038",
     "keyword": "建設業 勤怠管理システム 直行直帰GPS",
     "industry": "建設業",
@@ -817,18 +839,6 @@
     "status": "pending"
   },
   {
-    "id": "105",
-    "articleType": "versus",
-    "keyword": "ジョブカン勤怠管理 マネーフォワード クラウド勤怠 比較",
-    "serviceIds": [
-      "jobcan",
-      "moneyforward-kintai"
-    ],
-    "status": "completed",
-    "slug": "jobcan-vs-moneyforward-kintai",
-    "completedAt": "2026-12-14T01:21:55.593Z"
-  },
-  {
     "id": "108",
     "articleType": "versus",
     "keyword": "マネーフォワード クラウド勤怠 freee人事労務 比較",
@@ -879,14 +889,36 @@
     "status": "pending"
   },
   {
-    "id": "221",
+    "id": "223",
     "articleType": "guide",
-    "keyword": "勤怠管理システム導入と給与計算代行 どちらを選ぶ 比較",
-    "topic": "給与計算代行との比較",
+    "keyword": "建設業 勤怠管理 現場管理 安全書類 効率化",
+    "topic": "建設業の勤怠・現場管理",
     "subsidy": false,
-    "status": "completed",
-    "slug": "kintai-vs-kyuyokeisan-daiko",
-    "completedAt": "2026-12-14T01:21:59.144Z"
+    "status": "pending"
+  },
+  {
+    "id": "225",
+    "articleType": "guide",
+    "keyword": "会社設立後 最初にやる 勤怠管理 給与計算の準備",
+    "topic": "会社設立後の労務準備",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "236",
+    "articleType": "guide",
+    "keyword": "一人親方から従業員を雇う 建設業 勤怠管理の始め方",
+    "topic": "建設業の勤怠・現場管理",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "235",
+    "articleType": "guide",
+    "keyword": "個人事業主から法人化 従業員を雇う前の準備 勤怠 給与",
+    "topic": "会社設立後の労務準備",
+    "subsidy": false,
+    "status": "pending"
   },
   {
     "id": "222",
@@ -897,26 +929,10 @@
     "status": "pending"
   },
   {
-    "id": "223",
-    "articleType": "guide",
-    "keyword": "建設業 勤怠管理 現場管理 安全書類 効率化",
-    "topic": "建設業の勤怠・現場管理",
-    "subsidy": false,
-    "status": "pending"
-  },
-  {
     "id": "224",
     "articleType": "guide",
     "keyword": "個人事業主 創業期 バックオフィス効率化 勤怠 給与 会計",
     "topic": "創業期のバックオフィス",
-    "subsidy": false,
-    "status": "pending"
-  },
-  {
-    "id": "225",
-    "articleType": "guide",
-    "keyword": "会社設立後 最初にやる 勤怠管理 給与計算の準備",
-    "topic": "会社設立後の労務準備",
     "subsidy": false,
     "status": "pending"
   },
@@ -1070,6 +1086,54 @@
     "keyword": "年末調整 電子化 労務ソフト 導入 準備",
     "topic": "年末調整の電子化",
     "subsidy": true,
+    "status": "pending"
+  },
+  {
+    "id": "229",
+    "articleType": "guide",
+    "keyword": "アルバイトを初めて雇う 労務手続き 勤怠管理の準備",
+    "topic": "創業期のバックオフィス",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "230",
+    "articleType": "guide",
+    "keyword": "給与計算ミス 防ぐ方法 勤怠データの確認",
+    "topic": "給与計算ソフト連携",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "231",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 料金相場 1人あたり月額の考え方",
+    "topic": "選び方",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "232",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム 乗り換え 手順 データ移行",
+    "topic": "システム移行",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "233",
+    "articleType": "guide",
+    "keyword": "深夜労働 割増賃金 勤怠管理での計算",
+    "topic": "労働時間の記録",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "234",
+    "articleType": "guide",
+    "keyword": "振替休日と代休の違い 勤怠管理での扱い",
+    "topic": "労働時間の記録",
+    "subsidy": false,
     "status": "pending"
   }
 ]
