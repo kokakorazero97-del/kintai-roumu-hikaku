@@ -103,3 +103,16 @@ jobs:
           JOB_STATUS: ${{ job.status }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node scripts/daily-report.mjs --discord
+
+      # 日次レポートの要約を LINE に 1 通送る。Secrets の LINE_CHANNEL_ACCESS_TOKEN が無ければスキップ、
+      # LINE_USER_ID があれば Push、無ければ Broadcast。送信に失敗してもワークフローは失敗させない
+      - name: 日次レポートを LINE に送信
+        if: always() && github.event_name != 'push'
+        continue-on-error: true
+        env:
+          LINE_CHANNEL_ACCESS_TOKEN: ${{ secrets.LINE_CHANNEL_ACCESS_TOKEN }}
+          LINE_USER_ID: ${{ secrets.LINE_USER_ID }}
+          GENERATION_REPORT: ${{ runner.temp }}/generation-report.json
+          JOB_STATUS: ${{ job.status }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/daily-report.mjs --line
