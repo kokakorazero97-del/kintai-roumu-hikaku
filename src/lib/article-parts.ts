@@ -99,3 +99,57 @@ export function fallbackFaqs(_kind: ArticleKind, services: Service[]): Faq[] {
     });
   return faqs;
 }
+
+// ---------- 利用規模別の料金シミュレーション（CostScenarios.astro） ----------
+
+export const SCENARIO_TEXT = {
+  title: "従業員数別の料金シミュレーション（月額の目安）",
+  formula:
+    "公式サイトに記載の最も安いプランの料金（マスターデータ）から、「基本料金＋1人あたりの料金×人数（最低利用料金があればその額以上）＋初期費用÷12か月」で計算した目安です。",
+  footnote:
+    "※ 税込・税抜は各社の公式サイトの表記のまま（混在）です。使う機能・契約形態（年払い・月払い）・人数による料金の変化・キャンペーンで変わるため、申し込み前に各社の公式サイトや見積もりで確認してください。",
+};
+
+export const SCENARIOS = [
+  { id: "users-10", label: "10名の会社", note: "月額の目安", users: 10 },
+  { id: "users-30", label: "30名の会社", note: "月額の目安", users: 30 },
+  { id: "users-100", label: "100名の会社", note: "月額の目安", users: 100 },
+] as const;
+
+export function scenarioCost(s: Service, id: string): { amount: number; partial?: string } | undefined {
+  const sc = SCENARIOS.find((x) => x.id === id);
+  const c = s.costInputs;
+  if (!sc || !c || (c.perUserYen === undefined && c.baseMonthlyYen === undefined)) return undefined;
+  const monthly = Math.max(
+    c.minMonthlyYen ?? 0,
+    (c.baseMonthlyYen ?? 0) + (c.perUserYen ?? 0) * Math.max(0, sc.users - (c.includedUsers ?? 0)),
+  );
+  return {
+    amount: Math.round(monthly + (c.initialYen ?? 0) / 12),
+    partial: c.initialYen === undefined ? "初期費用（公式サイトで確認）" : undefined,
+  };
+}
+
+// ---------- 導入・契約前に確認したいポイント（PreContractChecklist.astro） ----------
+
+const TO_CHECK = "公式サイトで要確認";
+const point = (label: string, value: string | undefined) => ({ label, value: value?.trim() || TO_CHECK, unknown: !value?.trim() });
+
+/** サービスごとの確認ポイント（マスターデータの実用スペック。無い項目は「公式サイトで要確認」） */
+export function checkpoints(s: Service) {
+  return [
+    point("契約期間・解約", s.contractTerms),
+    point("無料プラン・お試し", s.freePlanLimits ?? s.freeTrial),
+    point("サポート体制", s.support),
+    point(s.group === "related" ? "対応範囲・連携" : "打刻方法・外部連携", s.integrations),
+  ];
+}
+
+/** どのサービスでも申し込み前に確かめたいこと（事実の断定ではなく、確認する項目） */
+export const GENERAL_CHECKS = [
+  "現場で使える打刻方法か（ICカード・スマホ・GPS・共用端末など）",
+  "今使っている給与計算ソフトと連携できるか（データの出力形式を含む）",
+  "シフト制・変形労働時間制・残業や休暇のルールなど、自社の就業規則に設定で対応できるか",
+  "最低利用料金・年契約の有無と、解約・プラン変更の締切",
+  "初期設定（従業員・就業ルールの登録）を自社で行うか、導入支援を頼むか",
+];

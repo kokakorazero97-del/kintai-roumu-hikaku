@@ -9,13 +9,16 @@ interface Props {
 }
 
 const { services, highlightFirst = true } = Astro.props;
-const rows: { label: string; value: (s: Service) => string }[] = [
+const rows: { label: string; value: (s: Service) => string; long?: boolean }[] = [
   { label: "種類", value: (s) => s.category },
   { label: "初期費用", value: (s) => s.initialFee },
   { label: "月額料金", value: (s) => s.monthlyFee },
   { label: "料金の補足", value: (s) => s.priceNote ?? "—" },
   { label: "無料お試し", value: (s) => s.freeTrial },
   { label: "主な対象業種", value: (s) => s.targetIndustries.slice(0, 4).join("、") },
+  { label: "契約期間・解約", value: (s) => s.contractTerms ?? "公式サイトで要確認", long: true },
+  { label: "サポート", value: (s) => s.support ?? "公式サイトで要確認", long: true },
+  { label: "打刻・外部連携", value: (s) => s.integrations ?? "公式サイトで要確認", long: true },
 ];
 const isTop = (i: number) => highlightFirst && i === 0;
 const cellBg = (i: number) => (isTop(i) ? "bg-orange-50" : "");
@@ -54,7 +57,7 @@ const cellBg = (i: number) => (isTop(i) ? "bg-orange-50" : "");
                 {row.label}
               </th>
               {services.map((s, i) => (
-                <td class={`p-3 text-center align-top leading-relaxed ${cellBg(i)}`}>{row.value(s)}</td>
+                <td class={`p-3 align-top leading-relaxed ${row.long ? "text-left text-xs text-slate-700" : "text-center"} ${cellBg(i)}`}>{row.value(s)}</td>
               ))}
             </tr>
           ))

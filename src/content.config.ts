@@ -36,6 +36,15 @@ const services = defineCollection({
     fallbackServiceId: z.string().optional(),
     /** 任意: 公式サイトの URL（アフィリエイトリンクも誘導先も無いとき、ボタンはここを案内する） */
     officialUrl: z.url().optional(),
+    /** 任意: 実用スペック（公式サイトで確認した事実。無い項目は記事で「公式サイトで要確認」と出す） */
+    /** 最低契約期間・解約やプラン変更の締切・違約金 */
+    contractTerms: z.string().optional(),
+    /** 無料プラン・無料トライアルの期間と制限（人数・機能など） */
+    freePlanLimits: z.string().optional(),
+    /** サポート窓口（電話・チャット・メール）と受付時間、導入支援 */
+    support: z.string().optional(),
+    /** 外部連携・対応環境（打刻方法・給与計算ソフト連携など。関連サービスは対応範囲） */
+    integrations: z.string().optional(),
     /** 任意: 料金比較グラフ用の数値（円・公式サイトの最も安いプラン）。数値が無いサービスは「要見積もり」の注釈枠に出す */
     costInputs: z
       .object({
@@ -63,6 +72,20 @@ const services = defineCollection({
 });
 
 /** 業種別・悩み別の比較記事 */
+const textItem = z.object({ title: z.string(), description: z.string() });
+
+/** 記事の 5 段構成（読者の悩み → 結論と選び方の3基準 → 規模別の料金試算 → 契約前の注意点 → FAQ）の任意項目。古い記事には無い */
+const fivePart = {
+  /** 1. 読者の悩み・導入背景（どんな企業で課題が起きやすいか） */
+  concerns: z.array(textItem).default([]),
+  /** 2. 結論（1〜2 文） */
+  conclusionSummary: z.string().optional(),
+  /** 3. 料金シミュレーションの補足（数字は書かない。数字はマスターデータから計算して表示） */
+  scenarioNote: z.string().optional(),
+  /** 4. 導入・契約前に確認すべき注意点 */
+  precautions: z.array(textItem).default([]),
+};
+
 const comparisons = defineCollection({
   loader: glob({
     pattern: "**/*.json",
@@ -92,10 +115,10 @@ const comparisons = defineCollection({
     conclusionText: z.string(),
     /** 任意: 生成元キーワード（自動生成記事） */
     keyword: z.string().optional(),
+    ...fivePart,
   }),
 });
 
-const textItem = z.object({ title: z.string(), description: z.string() });
 const faqItem = z.object({ question: z.string(), answer: z.string() });
 
 /** 2 社比較記事（/vs/[slug]/）。料金・スペックはマスターデータから表示し、記事側には書かない */
@@ -115,6 +138,8 @@ const versus = defineCollection({
     introText: z.string(),
     /** 結論サマリー: 「{focus}なら {serviceId}」を 2 社ぶん */
     verdicts: z.array(z.object({ serviceId: z.string(), focus: z.string(), reason: z.string() })),
+    /** 2. 選び方の3基準（任意。古い記事には無い） */
+    criteria: z.array(textItem).default([]),
     /** 項目別の違い */
     differences: z.array(textItem),
     /** それぞれに向いている会社 */
@@ -122,6 +147,7 @@ const versus = defineCollection({
     faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
+    ...fivePart,
   }),
 });
 
@@ -143,6 +169,8 @@ const guides = defineCollection({
     subsidy: z.boolean().optional().default(false),
     /** 結論・全体像 */
     introText: z.string(),
+    /** 2. 選び方の3基準（任意。古い記事には無い） */
+    criteria: z.array(textItem).default([]),
     /** 進め方のステップ・チェックリスト */
     steps: z.array(textItem),
     /** よくある失敗と注意点 */
@@ -156,6 +184,7 @@ const guides = defineCollection({
     faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
+    ...fivePart,
   }),
 });
 

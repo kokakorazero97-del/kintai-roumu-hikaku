@@ -7,6 +7,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import CostComparisonChart from "../../components/CostComparisonChart.astro";
 import FaqSection from "../../components/FaqSection.astro";
+import ReaderConcerns from "../../components/ReaderConcerns.astro";
+import SelectionCriteria from "../../components/SelectionCriteria.astro";
+import CostScenarios from "../../components/CostScenarios.astro";
+import PreContractChecklist from "../../components/PreContractChecklist.astro";
 import QuickPickCards from "../../components/QuickPickCards.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
@@ -100,6 +104,8 @@ const site = (p: string) => new URL(p, Astro.site).toString();
       <p class="mt-4 leading-relaxed text-slate-700">{v.introText}</p>
     </header>
 
+    <ReaderConcerns concerns={v.concerns} heading="この2社で迷いやすいポイント" />
+
     <QuickPickCards services={services} />
 
     <section aria-labelledby="vs-verdict">
@@ -117,12 +123,16 @@ const site = (p: string) => new URL(p, Astro.site).toString();
       </div>
     </section>
 
+    <SelectionCriteria heading="選び方の3つの基準" summary={v.conclusionSummary} criteria={v.criteria} />
+
     <section>
       <h2 class="mb-4 border-l-4 border-brand-700 pl-3 text-xl font-bold text-slate-900">料金・スペック比較表</h2>
       <SpecTable services={services} highlightFirst={false} />
       <p class="mt-2 text-xs text-slate-500">※ 料金は各社の公式サイトの表記（税込・税抜）に基づく目安です。使う機能・人数・契約形態で変わります。</p>
       <CostComparisonChart services={services} />
     </section>
+
+    <CostScenarios services={services} note={v.scenarioNote} />
 
     {alternative && <AlternativeCard service={alternative} comparedNames={services.map((s) => s.name)} />}
 
@@ -170,6 +180,8 @@ const site = (p: string) => new URL(p, Astro.site).toString();
         }
       </div>
     </section>
+
+    <PreContractChecklist services={services} precautions={v.precautions} />
 
     {consult && <ConsultBanner service={consult} heading="2社で決めきれないときは、ほかのシステムもまとめて無料で比較" />}
     <RelatedServices services={relatedServices} />

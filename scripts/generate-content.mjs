@@ -105,6 +105,10 @@ function serviceFactSheet(services) {
         `- 主な機能: ${s.features.join(" / ")}`,
         `- メリット: ${s.pros.join(" / ")}`,
         `- 注意点: ${s.cons.join(" / ")}`,
+        `- 契約期間・解約: ${s.contractTerms ?? "公式サイトで要確認"}`,
+        `- 無料プランの制限: ${s.freePlanLimits ?? "公式サイトで要確認"}`,
+        `- サポート体制: ${s.support ?? "公式サイトで要確認"}`,
+        `- 打刻方法・外部連携: ${s.integrations ?? "公式サイトで要確認"}`,
       ].join("\n"),
     )
     .join("\n\n");
@@ -117,6 +121,58 @@ const COMMON_RULES = `- 料金・手数料・無料期間などの数値は、�
 - 助成金・補助金（業務改善助成金・IT導入補助金・働き方改革推進支援助成金など）や労働関係法令（36協定・時間外労働の上限規制・割増賃金・電子帳簿保存法など）の、助成率・補助率（例: 3/4、2分の1）・上限額・申請期限・公募の締切日・採択率・罰則の金額・年度などの数値や日付は書かない。制度や法令に触れるときは「最新の要件・金額は公式サイトや管轄機関・専門家へ要確認」と書く。
 - 法令の解釈や、特定のシステムを入れれば法令対応が完了するといった断定はしない。
 - 誇大表現（「絶対」「必ず儲かる」「No.1」など）と他社を貶める表現は使わない。です・ます調。`;
+
+// ---------- 読者の意思決定に直結する 5 段構成（3 サイト共通の考え方。文言はサイト別） ----------
+// 1. 読者の悩み・導入背景（concerns） 2. 結論と選び方の3基準（conclusionSummary・criteria / 比較記事は customComparisonPoints）
+// 3. 規模・シーン別の料金シミュレーション（scenarioNote。金額はページ側でマスターデータから計算して表示）
+// 4. 導入・契約前の注意点（precautions。ページ側でマスターの契約・サポート等のチェック表も出す） 5. FAQ（faqs）
+const FIVE_PART = {
+  "audience": "どんな業種・規模の企業（例: 10名前後の小規模企業・シフト制の店舗・複数拠点・現場への直行直帰が多い会社など）",
+  "subject": "会社",
+  "criteriaHint": "料金の考え方（基本料金と1人あたりの料金・最低利用料金）・自社の勤務形態や打刻方法への対応・給与計算ソフトとの連携・サポートと試しやすさ",
+  "scales": "従業員10名・30名・100名",
+  "precautionHint": "最低利用料金や年契約・解約の締切・就業ルールの初期設定の手間・給与計算ソフトとの連携方法・打刻端末の準備",
+  "factLabels": "契約期間・解約／無料プランの制限／サポート体制／打刻方法・外部連携"
+};
+
+function fivePartRules(kind) {
+  const criteriaField = kind === "comparison" ? "customComparisonPoints" : "criteria";
+  return `
+# 記事の構成（読者の意思決定に直結する5段構成。比較表・料金グラフ・タイプ別の診断カード・規模別の料金シミュレーション表・契約前のチェック表は、ページ側でマスターデータから自動で差し込む）
+1. 読者の悩み・導入背景: concerns に、${FIVE_PART.audience}で課題が起きやすい場面を 2〜3 件（title は 30 文字以内、description は 80〜140 文字）。読者の状況を具体的に描き、上の情報に無い統計・割合・実例は書かない。
+2. 結論と選び方の3基準: conclusionSummary は 60〜120 文字の結論（どんな${FIVE_PART.subject}ならどれを優先して検討するか）。${criteriaField} はちょうど 3 件の選び方の基準（title は 30 文字以内、description は 100〜160 文字）にし、${FIVE_PART.criteriaHint}のように、比較表・料金グラフ・診断カードで確かめられる判断軸にする。
+3. 規模・シーン別の料金シミュレーション: scenarioNote は 80〜150 文字。${FIVE_PART.scales}のそれぞれで、料金表のどこを見ると良いか（固定費と従量部分・回数・送料など）を書く。金額・割合などの数字は書かない（金額の表はページ側で計算して表示する）。
+4. 導入・契約前の注意点: precautions はちょうど 3 件（title は 30 文字以内、description は 80〜150 文字）。${FIVE_PART.precautionHint}など、上の情報（${FIVE_PART.factLabels}）に基づく実用的な確認事項にする。上の情報に無い条件は断定せず「公式サイトで要確認」と書く。
+5. FAQ: faqs は 3〜4 件（上のルールのとおり）。`;
+}
+
+/** 5 段構成の項目をそろえる（足りなければ再生成させるためにエラーにする） */
+function fivePartFields(raw, kind, article) {
+  if (!nonEmpty(raw.conclusionSummary)) throw new Error("conclusionSummary（結論）が空です");
+  if (!nonEmpty(raw.scenarioNote)) throw new Error("scenarioNote（料金シミュレーションの補足）が空です");
+  const concerns = validTexts(raw.concerns);
+  const precautions = validTexts(raw.precautions);
+  if (concerns.length < 2) throw new Error("concerns（読者の悩み）が 2 件未満です");
+  if (precautions.length < 2) throw new Error("precautions（契約前の注意点）が 2 件未満です");
+  const extra = {
+    concerns: concerns.slice(0, 3).map(trimText),
+    conclusionSummary: raw.conclusionSummary.trim(),
+    scenarioNote: raw.scenarioNote.trim(),
+    precautions: precautions.slice(0, 3).map(trimText),
+  };
+  if (kind === "comparison") {
+    if ((article.customComparisonPoints ?? []).length < 3) throw new Error("customComparisonPoints（選び方の3基準）が 3 件未満です");
+    article.customComparisonPoints = article.customComparisonPoints.slice(0, 3);
+  } else {
+    const criteria = validTexts(raw.criteria);
+    if (criteria.length < 3) throw new Error("criteria（選び方の3基準）が 3 件未満です");
+    extra.criteria = criteria.slice(0, 3).map(trimText);
+  }
+  const { keyword, ...rest } = article;
+  return { ...rest, ...extra, ...(keyword !== undefined ? { keyword } : {}) };
+}
+
+const withFivePart = (normalize, kind) => (raw, ...args) => fivePartFields(raw, kind, normalize(raw, ...args));
 
 /** 実リンクのある一括比較・相談案件（無ければ undefined） */
 const consultOf = (services) =>
@@ -156,9 +212,9 @@ ${recommendRule(services, "3〜4")}
 - slug は記事内容を表す英小文字・数字・ハイフンのみの短い文字列（例: restaurant-shift）。
 - title はキーワードを自然に含め 32〜45 文字程度。metaDescription は 90〜120 文字。タイトルや説明に「おすすめN選」と書くときは、N を recommendedServiceIds の件数と必ず一致させる（数が合わない記事は不採用）。
 - introText は 200〜300 文字。読者の悩みに共感し、記事で分かることを示す。
-- customComparisonPoints は「${item.industry}が${item.condition}の観点でシステムを選ぶポイント」を 3〜4 件（title は 30 文字以内、description は 100〜160 文字）。
+- customComparisonPoints は「${item.industry}が${item.condition}の観点でシステムを選ぶポイント」をちょうど 3 件（選び方の3基準。title は 30 文字以内、description は 100〜160 文字）。
 - faqs は検索ユーザーが実際に疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
-- conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。`;
+- conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。${fivePartRules("comparison")}`;
 }
 
 const S = { type: "STRING" };
@@ -183,6 +239,10 @@ const COMPARISON_SCHEMA = obj({
   customComparisonPoints: arr(TEXT_ITEM),
   serviceReasons: arr(REASON_ITEM),
   faqs: arr(FAQ_ITEM),
+  concerns: arr(TEXT_ITEM),
+  conclusionSummary: S,
+  scenarioNote: S,
+  precautions: arr(TEXT_ITEM),
   conclusionText: S,
 });
 
@@ -220,7 +280,7 @@ ${bothConsult ? "- 2社ともシステム本体ではなく、導入先を相談
 - differences は項目別の違いを 3〜5 件（title は 20 文字以内、description は 100〜180 文字）。上の情報で比べられる項目（打刻方法・シフト管理・給与計算や労務手続きとの関係・対象規模・料金の考え方・サポートなど）だけを使う。
 - suitableFor は2社それぞれ1件ずつ（serviceId は "${a.id}" と "${b.id}"）。points は向いている会社の特徴を 2〜4 個（各 40 文字以内）。
 - faqs は2社を比べる人が疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
-- conclusionText は 150〜250 文字。「〇〇重視なら${a.name}、△△重視なら${b.name}」とまとめ、${bothConsult ? "迷ったら条件を伝えて相談してみるのがおすすめ" : closingRule(services)}、という流れで締める。`;
+- conclusionText は 150〜250 文字。「〇〇重視なら${a.name}、△△重視なら${b.name}」とまとめ、${bothConsult ? "迷ったら条件を伝えて相談してみるのがおすすめ" : closingRule(services)}、という流れで締める。${fivePartRules("versus")}`;
 }
 
 const VERSUS_SCHEMA = obj({
@@ -231,6 +291,11 @@ const VERSUS_SCHEMA = obj({
   differences: arr(TEXT_ITEM),
   suitableFor: arr(obj({ serviceId: S, points: arr(S) })),
   faqs: arr(FAQ_ITEM),
+  concerns: arr(TEXT_ITEM),
+  conclusionSummary: S,
+  criteria: arr(TEXT_ITEM),
+  scenarioNote: S,
+  precautions: arr(TEXT_ITEM),
   conclusionText: S,
 });
 
@@ -259,7 +324,7 @@ ${item.subsidy ? "- 助成金・補助金・法改正を扱う記事なので、
 ${recommendRule(services, "2〜3")} 相性の理由が上の情報で説明できないサービスは入れない。
 - serviceReasons は recommendedServiceIds のすべての id について、このテーマとの相性を上の情報の範囲で 2〜3 文で書く。
 - faqs は読者が実際に疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
-- conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。`;
+- conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。${fivePartRules("guide")}`;
 }
 
 const GUIDE_SCHEMA = obj({
@@ -272,6 +337,11 @@ const GUIDE_SCHEMA = obj({
   recommendedServiceIds: arr(S),
   serviceReasons: arr(REASON_ITEM),
   faqs: arr(FAQ_ITEM),
+  concerns: arr(TEXT_ITEM),
+  conclusionSummary: S,
+  criteria: arr(TEXT_ITEM),
+  scenarioNote: S,
+  precautions: arr(TEXT_ITEM),
   conclusionText: S,
 });
 
@@ -549,7 +619,7 @@ const TYPES = {
     urlPath: (slug) => `/compare/${slug}/`,
     schema: COMPARISON_SCHEMA,
     prompt: buildComparisonPrompt,
-    normalize: normalizeComparison,
+    normalize: withFivePart(normalizeComparison, "comparison"),
     servicesIn: (a) => a.recommendedServiceIds,
   },
   versus: {
@@ -557,7 +627,7 @@ const TYPES = {
     urlPath: (slug) => `/vs/${slug}/`,
     schema: VERSUS_SCHEMA,
     prompt: buildVersusPrompt,
-    normalize: normalizeVersus,
+    normalize: withFivePart(normalizeVersus, "versus"),
     servicesIn: (a) => [...a.serviceIds, CONSULT_SERVICE_ID],
   },
   guide: {
@@ -565,7 +635,7 @@ const TYPES = {
     urlPath: (slug) => `/guide/${slug}/`,
     schema: GUIDE_SCHEMA,
     prompt: buildGuidePrompt,
-    normalize: normalizeGuide,
+    normalize: withFivePart(normalizeGuide, "guide"),
     servicesIn: (a) => a.recommendedServiceIds,
   },
 };
