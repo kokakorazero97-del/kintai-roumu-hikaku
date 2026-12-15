@@ -79,7 +79,8 @@ export function consultFallbackFor(s: Service, map: Map<string, Service>): Servi
   if (hasAffiliateLink(s)) return undefined;
   for (const id of [s.fallbackServiceId, CONSULT_SERVICE_ID]) {
     const target = id ? map.get(id) : undefined;
-    if (target && hasAffiliateLink(target)) return target;
+    // バナー広告で出しているサービスは対象外（バナーの広告 URL を自作のボタンに使わないため）
+    if (target && hasAffiliateLink(target) && !target.bannerHtml) return target;
   }
   return undefined;
 }

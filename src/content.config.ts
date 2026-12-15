@@ -22,6 +22,9 @@ const services = defineCollection({
     cons: z.array(z.string()),
     affiliateUrl: z.string(),
     trackingPixelUrl: z.string().optional().default(""),
+    /** ASP が発行した 300×250 バナーの HTML（1 文字も改変しない）。あるときは affiliateUrl / trackingPixelUrl もこのバナーのもの */
+    bannerHtml: z.string().optional(),
+    bannerSize: z.string().optional(),
     badgeText: z.string().optional().default(""),
     /** 小さいほど上位に表示する（1 = 最優先 CTA 枠） */
     priority: z.number(),

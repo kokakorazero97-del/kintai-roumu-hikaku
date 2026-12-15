@@ -29,8 +29,10 @@
     "合資会社・合名会社・NPO法人・一般社団法人などは非対応",
     "途中から使うことはできず、登記まで一貫して利用する必要がある"
   ],
-  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BINDE+AQZTJ6+35XE+HXD0Y",
-  "trackingPixelUrl": "https://www11.a8.net/0.gif?a8mat=4BINDE+AQZTJ6+35XE+HXD0Y",
+  "affiliateUrl": "https://px.a8.net/svt/ejp?a8mat=4BINDE+AQZTJ6+35XE+HW2Q9",
+  "trackingPixelUrl": "https://www10.a8.net/0.gif?a8mat=4BINDE+AQZTJ6+35XE+HW2Q9",
+  "bannerHtml": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BINDE+AQZTJ6+35XE+HW2Q9\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261210578650&wid=003&eno=01&mid=s00000014765003005000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www10.a8.net/0.gif?a8mat=4BINDE+AQZTJ6+35XE+HW2Q9\" alt=\"\">",
+  "bannerSize": "300x250",
   "officialUrl": "https://www.yayoi-kk.co.jp/kigyo/setsuritsu/",
   "badgeText": "会社設立の書類作成が無料",
   "priority": 103,
