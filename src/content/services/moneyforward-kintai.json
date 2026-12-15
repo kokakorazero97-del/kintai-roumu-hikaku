@@ -34,5 +34,12 @@
   "trackingPixelUrl": "https://www12.a8.net/0.gif?a8mat=4BINDE+B3HWGQ+3SPO+8RK61U",
   "priceCheckedAt": "2026-12-11",
   "ctaLabel": "マネーフォワード クラウドの公式サイトを見る",
-  "ctaNote": "1か月の無料トライアル・料金詳細を見る"
+  "ctaNote": "1か月の無料トライアル・料金詳細を見る",
+  "costInputs": {
+    "initialYen": 0,
+    "baseMonthlyYen": 6480,
+    "includedUsers": 5,
+    "perUserYen": 300,
+    "basis": "ビジネスプラン 月額6,480円（税抜・年払い・5名まで）＋6名目から1名あたり300円×25名"
+  }
 }

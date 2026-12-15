@@ -21,7 +21,7 @@
  *     書かれていない限り不可
  */
 import { readFile, readdir, writeFile, mkdir } from "node:fs/promises";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -157,7 +157,7 @@ ${recommendRule(services, "3〜4")}
 - title はキーワードを自然に含め 32〜45 文字程度。metaDescription は 90〜120 文字。タイトルや説明に「おすすめN選」と書くときは、N を recommendedServiceIds の件数と必ず一致させる（数が合わない記事は不採用）。
 - introText は 200〜300 文字。読者の悩みに共感し、記事で分かることを示す。
 - customComparisonPoints は「${item.industry}が${item.condition}の観点でシステムを選ぶポイント」を 3〜4 件（title は 30 文字以内、description は 100〜160 文字）。
-- faqs は検索ユーザーが実際に疑問に思う質問を 4〜5 件（answer は 80〜160 文字）。
+- faqs は検索ユーザーが実際に疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
 - conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。`;
 }
 
@@ -219,7 +219,7 @@ ${bothConsult ? "- 2社ともシステム本体ではなく、導入先を相談
 - verdicts は2社それぞれ1件ずつ、計2件（serviceId は "${a.id}" と "${b.id}"）。focus は「〇〇を重視する」「〇〇したい」のような短い言い方（30 文字以内。後ろに「なら」が付いて表示される）、reason は 2〜3 文。
 - differences は項目別の違いを 3〜5 件（title は 20 文字以内、description は 100〜180 文字）。上の情報で比べられる項目（打刻方法・シフト管理・給与計算や労務手続きとの関係・対象規模・料金の考え方・サポートなど）だけを使う。
 - suitableFor は2社それぞれ1件ずつ（serviceId は "${a.id}" と "${b.id}"）。points は向いている会社の特徴を 2〜4 個（各 40 文字以内）。
-- faqs は2社を比べる人が疑問に思う質問を 4〜5 件（answer は 80〜160 文字）。
+- faqs は2社を比べる人が疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
 - conclusionText は 150〜250 文字。「〇〇重視なら${a.name}、△△重視なら${b.name}」とまとめ、${bothConsult ? "迷ったら条件を伝えて相談してみるのがおすすめ" : closingRule(services)}、という流れで締める。`;
 }
 
@@ -258,7 +258,7 @@ ${item.subsidy ? "- 助成金・補助金・法改正を扱う記事なので、
 - pitfalls はよくある失敗と注意点を 3〜4 件（title は 30 文字以内、description は 80〜160 文字）。
 ${recommendRule(services, "2〜3")} 相性の理由が上の情報で説明できないサービスは入れない。
 - serviceReasons は recommendedServiceIds のすべての id について、このテーマとの相性を上の情報の範囲で 2〜3 文で書く。
-- faqs は読者が実際に疑問に思う質問を 4〜5 件（answer は 80〜160 文字）。
+- faqs は読者が実際に疑問に思う質問を 3〜4 件（answer は 80〜160 文字）。
 - conclusionText は 150〜250 文字。${closingRule(services)}、という流れで締める。`;
 }
 
@@ -590,7 +590,21 @@ function checkArticle(article, type, services) {
   if (article.subsidy && !/公式/.test(`${article.introText ?? ""}${article.conclusionText ?? ""}`)) {
     problems.push("助成金・法改正の記事に「最新の要件・金額は公式サイトなどで確認」の旨がない");
   }
+  const banned = findBanned(article);
+  if (banned.length) problems.push(`使えない表現: ${banned.join(", ")}`);
   return problems;
+}
+
+/** 絶対に使わない表現（順位・優位・体験談の捏造など）。マスターに同じ語があっても不可。verify-dist.mjs も全ページで検査する */
+const BANNED = JSON.parse(readFileSync(path.join(ROOT, "scripts/compliance-rules.json"), "utf8")).bannedPatterns.map((p) => ({
+  label: p.label,
+  re: new RegExp(p.pattern, "g"),
+}));
+function findBanned(article) {
+  const text = JSON.stringify(article);
+  const hits = [];
+  for (const { label, re } of BANNED) for (const m of text.match(re) ?? []) hits.push(`${label}「${m}」`);
+  return [...new Set(hits)];
 }
 
 /** --lint: 公開済みのすべての記事を、生成時と同じチェックにかける */

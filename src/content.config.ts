@@ -36,6 +36,17 @@ const services = defineCollection({
     fallbackServiceId: z.string().optional(),
     /** 任意: 公式サイトの URL（アフィリエイトリンクも誘導先も無いとき、ボタンはここを案内する） */
     officialUrl: z.url().optional(),
+    /** 任意: 料金比較グラフ用の数値（円・公式サイトの最も安いプラン）。数値が無いサービスは「要見積もり」の注釈枠に出す */
+    costInputs: z
+      .object({
+        initialYen: z.number().optional(),
+        baseMonthlyYen: z.number().optional(),
+        perUserYen: z.number().optional(),
+        includedUsers: z.number().optional(),
+        minMonthlyYen: z.number().optional(),
+        basis: z.string(),
+      })
+      .optional(),
     /**
      * system: 比較対象の勤怠管理・労務・給与計算システム（比較表・記事の推薦・自動生成の対象）
      * related: 給与計算代行・会計ソフト・会社設立など、比較対象ではない関連サービス。
@@ -77,7 +88,7 @@ const comparisons = defineCollection({
       .array(z.object({ serviceId: z.string(), reason: z.string() }))
       .optional()
       .default([]),
-    faqs: z.array(z.object({ question: z.string(), answer: z.string() })),
+    faqs: z.array(z.object({ question: z.string(), answer: z.string() })).default([]),
     conclusionText: z.string(),
     /** 任意: 生成元キーワード（自動生成記事） */
     keyword: z.string().optional(),
@@ -108,7 +119,7 @@ const versus = defineCollection({
     differences: z.array(textItem),
     /** それぞれに向いている会社 */
     suitableFor: z.array(z.object({ serviceId: z.string(), points: z.array(z.string()) })),
-    faqs: z.array(faqItem),
+    faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
   }),
@@ -142,7 +153,7 @@ const guides = defineCollection({
       .array(z.object({ serviceId: z.string(), reason: z.string() }))
       .optional()
       .default([]),
-    faqs: z.array(faqItem),
+    faqs: z.array(faqItem).default([]),
     conclusionText: z.string(),
     keyword: z.string().optional(),
   }),

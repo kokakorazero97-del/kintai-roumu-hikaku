@@ -8,12 +8,14 @@
  * 1. 全ページ: href="#"（死んだリンク）が 0 件
  * 2. 全ページ: 同じ計測ピクセル（1x1 画像）が 1 ページに 2 回以上出ていない
  * 3. 公開記事（/compare/・/vs/・/guide/ の各記事）: 実アフィリエイトリンク（マスターデータの affiliateUrl）が 1 件以上あり、［PR］表記がある
+ * 5. 全ページ: 構造化データ（JSON-LD）が JSON として読め、FAQPage は 1 ページ 1 個・空の質問/回答なし。
+ *    ページ内リンク #service-<id> の行き先があり、scripts/compliance-rules.json の禁止表現が無い（FAQ の構造化データも対象）
  * 4. 404.html がある（無いと Cloudflare Pages が存在しない URL にトップページを HTTP 200 で返す＝ソフト404）。
  *    noindex で、アフィリエイトリンク・計測ピクセルを含まない
  *
  * このファイルは pos-regi-hikaku と kintai-roumu-hikaku で同一（片方を直したらもう片方にもコピーする）。
  */
-import { readFileSync, readdirSync, statSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -40,6 +42,50 @@ function htmlFiles(dir) {
 }
 
 const errors = [];
+
+// ---- 記事パーツ（FAQ の構造化データ・ページ内リンク・禁止表現）の検査。3 サイト共通 ----
+const PARTS_RULES_PATH = path.join(ROOT, "scripts/compliance-rules.json");
+const partsBanned = (existsSync(PARTS_RULES_PATH) ? JSON.parse(readFileSync(PARTS_RULES_PATH, "utf8")).bannedPatterns : []).map(
+  (p) => ({ label: p.label, re: new RegExp(p.pattern, "g") }),
+);
+const partsText = (html) =>
+  html
+    .replace(/<script(?![^>]*application\/ld\+json)[\s\S]*?<\/script>/gi, " ")
+    .replace(/<style[\s\S]*?<\/style>/gi, " ")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&[a-z#0-9]+;/gi, " ");
+let faqPages = 0;
+function checkParts(rel, html) {
+  const out = [];
+  let faqLd = 0;
+  for (const m of html.matchAll(/<script type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g)) {
+    let data;
+    try {
+      data = JSON.parse(m[1]);
+    } catch (e) {
+      out.push(`${rel}: 構造化データ（JSON-LD）が JSON として読めません（${e.message}）`);
+      continue;
+    }
+    if (data["@type"] !== "FAQPage") continue;
+    faqLd++;
+    const items = Array.isArray(data.mainEntity) ? data.mainEntity : [];
+    if (!items.length) out.push(`${rel}: FAQPage の質問が 0 件`);
+    for (const q of items) {
+      if (q["@type"] !== "Question" || !String(q.name ?? "").trim() || !String(q.acceptedAnswer?.text ?? "").trim())
+        out.push(`${rel}: FAQPage に空の質問・回答があります`);
+    }
+  }
+  if (faqLd > 1) out.push(`${rel}: FAQPage の構造化データが ${faqLd} 個あります（1 ページ 1 個まで）`);
+  if (html.includes('id="faq"') && faqLd === 0) out.push(`${rel}: よくある質問があるのに FAQPage の構造化データがありません`);
+  if (faqLd) faqPages++;
+  for (const m of html.matchAll(/href="#(service-[^"]+)"/g))
+    if (!html.includes(`id="${m[1]}"`)) out.push(`${rel}: ページ内リンク #${m[1]} の行き先がありません`);
+  const text = partsText(html);
+  for (const { label, re } of partsBanned)
+    for (const hit of new Set(text.match(re) ?? [])) out.push(`${rel}: 使えない表現（${label}）「${hit}」`);
+  return out;
+}
+
 const pages = htmlFiles(DIST);
 const articles = [];
 for (const file of pages) {
@@ -53,6 +99,8 @@ for (const file of pages) {
     const n = srcs.filter((s) => s === px).length;
     if (n > 1) errors.push(`${rel}: 計測ピクセルが ${n} 回出ています（${px}）`);
   }
+
+  errors.push(...checkParts(rel, html));
 
   // 記事ページ: compare/<slug>/index.html など（一覧ページ compare/index.html などは除く）
   const parts = rel.split("/");
@@ -91,4 +139,4 @@ if (errors.length) {
   for (const e of errors) console.error(`  - ${e}`);
   process.exit(1);
 }
-console.log("✓ href=\"#\" 0 件・計測ピクセルの重複 0 件・収益導線ゼロの記事 0 本・404 ページあり");
+console.log(`✓ href="#" 0 件・計測ピクセルの重複 0 件・収益導線ゼロの記事 0 本・404 ページあり・FAQPage 有効（${faqPages} ページ）・禁止表現 0 件`);
