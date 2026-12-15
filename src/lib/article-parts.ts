@@ -168,3 +168,22 @@ export const FLOW = {
     { title: "本稼働", detail: "しばらく従来の方法と並行して集計結果を確かめてから切り替える" },
   ],
 };
+
+// ---------- 図解・アイキャッチ（og-image.ts・SceneIllustration.astro） ----------
+
+/** サイトのアクセント色（OGP 画像の装飾。イラストの色は site-ops/tools/gen-illustrations.mjs と同じ） */
+export const VISUAL = { accent: "#0d9488", accentLight: "#ccfbf1" };
+
+/**
+ * 記事に差し込むイラスト（public/images/illustrations/<file>.svg）。SceneIllustration が、差し込む場所（slot）と
+ * 周りの文章のキーワードで選ぶ（1 ページで同じ絵は 1 回まで）。キャプション・alt は客観的な説明だけにする。
+ */
+export const ILLUSTRATIONS: { file: string; alt: string; caption: string; keywords: RegExp; slots: string[] }[] = [
+  { file: "kintai-clock", alt: "時計とスマートフォンの打刻画面、ICカードリーダーのイラスト", caption: "スマートフォンやICカードで出退勤を打刻するイメージ", keywords: /打刻|出退勤|スマホ|スマートフォン|ICカード|GPS|直行直帰|勤怠/g, slots: ["criteria", "body"] },
+  { file: "kintai-shift", alt: "曜日ごとの勤務時間を色分けしたシフト表のイラスト", caption: "シフトと勤務時間の集計をまとめて管理するイメージ", keywords: /シフト|集計|残業|有給|休暇|変形労働|パート|アルバイト/g, slots: ["criteria", "body"] },
+  { file: "kintai-payroll", alt: "勤怠データの画面と給与明細を矢印で結んだイラスト", caption: "勤怠データを給与計算・会計ソフトへ連携するイメージ", keywords: /給与|連携|会計|明細|年末調整|社会保険|労務/g, slots: ["criteria", "body"] },
+  { file: "kintai-remote", alt: "自宅とオフィスビル、地図のピンを点線で結んだイラスト", caption: "テレワークや複数の拠点で働く従業員の勤怠を管理するイメージ", keywords: /テレワーク|在宅|リモート|拠点|現場|店舗|多店舗|外出/g, slots: ["criteria", "body"] },
+  { file: "kintai-cost", alt: "電卓と見積書、棒グラフを並べたイラスト", caption: "従業員数に応じた月額料金と初期費用を比べるイメージ", keywords: /費用|料金|コスト|月額|初期|人数|従業員数|無料/g, slots: ["criteria", "body"] },
+  { file: "kintai-rules", alt: "就業規則の書類と盾のマークのイラスト", caption: "法改正や就業ルールに沿った設定を確認するイメージ", keywords: /法改正|法令|就業規則|ルール|労働基準|上限規制|義務/g, slots: ["criteria", "body"] },
+  { file: "kintai-checklist", alt: "チェック欄のあるクリップボードとペンのイラスト", caption: "契約期間・解約条件・サポート体制を申し込み前に確認するイメージ", keywords: /契約|解約|確認|注意|チェック|条件|期間|サポート/g, slots: ["checklist"] },
+];
