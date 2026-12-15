@@ -187,7 +187,9 @@
     "keyword": "個人事業主 勤怠管理システム スタッフ1名から",
     "industry": "個人事業主",
     "condition": "スタッフ1名から",
-    "status": "pending"
+    "status": "completed",
+    "slug": "kojin-jigyoushu-kintai-1mei",
+    "completedAt": "2026-12-15T23:27:18.466Z"
   },
   {
     "id": "089",
@@ -860,7 +862,9 @@
       "moneyforward-kintai",
       "smarthr"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "moneyforward-kintai-vs-smarthr",
+    "completedAt": "2026-12-15T23:27:24.149Z"
   },
   {
     "id": "106",
@@ -908,7 +912,9 @@
     "keyword": "会社設立後 最初にやる 勤怠管理 給与計算の準備",
     "topic": "会社設立後の労務準備",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kaisha-seturitu-kintai-kyuyo-junbi",
+    "completedAt": "2026-12-15T23:27:51.537Z"
   },
   {
     "id": "236",
