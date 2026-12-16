@@ -1147,5 +1147,45 @@
     "topic": "労働時間の記録",
     "subsidy": false,
     "status": "pending"
+  },
+  {
+    "id": "237",
+    "articleType": "guide",
+    "keyword": "起業準備 会社設立前後の労務手続き 一覧",
+    "topic": "会社設立後の労務準備",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "238",
+    "articleType": "guide",
+    "keyword": "建設業 安全書類 作業員名簿と勤怠記録の整え方",
+    "topic": "建設業の勤怠・現場管理",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "239",
+    "articleType": "guide",
+    "keyword": "勤怠管理システム カスタマイズが必要なケース 判断基準",
+    "topic": "選び方",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "240",
+    "articleType": "guide",
+    "keyword": "個人事業主 従業員の給与 確定申告での扱い",
+    "topic": "創業期のバックオフィス",
+    "subsidy": false,
+    "status": "pending"
+  },
+  {
+    "id": "241",
+    "articleType": "guide",
+    "keyword": "ひとり法人 スタートアップ 経理と勤怠の月次作業 チェックリスト",
+    "topic": "創業期のバックオフィス",
+    "subsidy": false,
+    "status": "pending"
   }
 ]
