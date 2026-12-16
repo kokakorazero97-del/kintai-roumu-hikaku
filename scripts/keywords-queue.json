@@ -196,7 +196,9 @@
     "keyword": "従業員50名以下 勤怠管理システム 給与計算連携",
     "industry": "従業員50名以下",
     "condition": "給与計算連携",
-    "status": "pending"
+    "status": "completed",
+    "slug": "small-business-kintai-kyuyo-renkei",
+    "completedAt": "2026-12-16T22:42:49.248Z"
   },
   {
     "id": "096",
@@ -874,7 +876,9 @@
       "jobcan",
       "freee-jinji"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "jobcan-vs-freee-jinji",
+    "completedAt": "2026-12-16T22:42:54.978Z"
   },
   {
     "id": "107",
@@ -922,7 +926,9 @@
     "keyword": "一人親方から従業員を雇う 建設業 勤怠管理の始め方",
     "topic": "建設業の勤怠・現場管理",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "hitorioyakata-jugyoin-kintai-hajimekata",
+    "completedAt": "2026-12-16T22:43:01.322Z"
   },
   {
     "id": "235",
