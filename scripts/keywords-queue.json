@@ -205,7 +205,9 @@
     "keyword": "中小企業 勤怠管理システム Excelから移行",
     "industry": "中小企業",
     "condition": "Excelから移行",
-    "status": "pending"
+    "status": "completed",
+    "slug": "chusho-excel-to-kintai",
+    "completedAt": "2026-12-17T22:42:39.323Z"
   },
   {
     "id": "039",
@@ -888,7 +890,9 @@
       "jobcan",
       "smarthr"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "jobcan-vs-smarthr",
+    "completedAt": "2026-12-17T22:42:44.975Z"
   },
   {
     "id": "110",
@@ -936,7 +940,9 @@
     "keyword": "個人事業主から法人化 従業員を雇う前の準備 勤怠 給与",
     "topic": "会社設立後の労務準備",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "hojin-kintai-kyuyo-junbi-guide",
+    "completedAt": "2026-12-17T22:42:57.063Z"
   },
   {
     "id": "222",
