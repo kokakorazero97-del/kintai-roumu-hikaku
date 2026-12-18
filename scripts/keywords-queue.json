@@ -214,7 +214,9 @@
     "keyword": "建設業 勤怠管理システム 現場ごとの工数管理",
     "industry": "建設業",
     "condition": "現場ごとの工数管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "construction-field-kosu-management",
+    "completedAt": "2026-12-18T22:42:03.396Z"
   },
   {
     "id": "099",
@@ -902,7 +904,9 @@
       "freee-jinji",
       "smarthr"
     ],
-    "status": "pending"
+    "status": "completed",
+    "slug": "freee-jinji-vs-smarthr",
+    "completedAt": "2026-12-18T22:42:28.996Z"
   },
   {
     "id": "223",
@@ -950,7 +954,9 @@
     "keyword": "勤怠管理システムと会計ソフト 同時導入 メリット",
     "topic": "会計ソフトとの同時導入",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-kaikei-douji-donyu-merit",
+    "completedAt": "2026-12-18T22:42:34.987Z"
   },
   {
     "id": "224",
