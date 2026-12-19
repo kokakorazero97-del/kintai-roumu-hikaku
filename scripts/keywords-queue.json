@@ -223,14 +223,18 @@
     "keyword": "ひとり法人 勤怠管理システム 勤怠と給与をまとめる",
     "industry": "ひとり法人",
     "condition": "勤怠と給与をまとめる",
-    "status": "pending"
+    "status": "completed",
+    "slug": "hitori-houjin-kintai-kyuyo",
+    "completedAt": "2026-12-19T22:39:06.356Z"
   },
   {
     "id": "090",
     "keyword": "従業員50名以下 勤怠管理システム 年末調整",
     "industry": "従業員50名以下",
     "condition": "年末調整",
-    "status": "pending"
+    "status": "completed",
+    "slug": "50nin-nentsu-kintai",
+    "completedAt": "2026-12-19T22:39:19.309Z"
   },
   {
     "id": "040",
@@ -964,7 +968,9 @@
     "keyword": "個人事業主 創業期 バックオフィス効率化 勤怠 給与 会計",
     "topic": "創業期のバックオフィス",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "startup-backoffice-efficiency-guide",
+    "completedAt": "2026-12-19T22:39:12.920Z"
   },
   {
     "id": "226",
