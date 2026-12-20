@@ -241,14 +241,18 @@
     "keyword": "建設業 勤怠管理システム 日給月給の給与計算",
     "industry": "建設業",
     "condition": "日給月給の給与計算",
-    "status": "pending"
+    "status": "completed",
+    "slug": "construction-daily-salary-attendance",
+    "completedAt": "2026-12-20T22:52:53.973Z"
   },
   {
     "id": "098",
     "keyword": "個人事業主 勤怠管理システム 低コスト",
     "industry": "個人事業主",
     "condition": "低コスト",
-    "status": "pending"
+    "status": "completed",
+    "slug": "kojinjigyo-kintai-lowcost",
+    "completedAt": "2026-12-20T22:53:08.662Z"
   },
   {
     "id": "084",
@@ -978,7 +982,9 @@
     "keyword": "勤怠管理システム 選定 外注 相談先の選び方",
     "topic": "システム選定の進め方",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-system-selection-consultation",
+    "completedAt": "2026-12-20T22:53:01.212Z"
   },
   {
     "id": "227",
