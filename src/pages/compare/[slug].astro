@@ -11,6 +11,7 @@ import QuickPickCards from "../../components/QuickPickCards.astro";
 import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import SpecTable from "../../components/SpecTable.astro";
+import SceneIllustration from "../../components/SceneIllustration.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
 import AlternativeCard from "../../components/AlternativeCard.astro";
 import { alternativeFor, relatedForComparison } from "../../lib/monetization";
@@ -35,6 +36,7 @@ interface Props {
 }
 
 const { comparison: c } = Astro.props;
+Astro.locals.illustrationTopic = c.title;
 const serviceMap = await getServiceMap();
 // 実リンクのあるサービスを先に並べる（掲載順の考え方は比較表の下に明記する。料金・評価の内容は変えない）
 const services = monetizedFirst(resolveServices(c.recommendedServiceIds, serviceMap));
@@ -144,6 +146,10 @@ const breadcrumbLd = {
           ))
         }
       </div>
+      <SceneIllustration
+        slot="body"
+        text={[c.title, ...services.map((s) => `${reasonOf(s.id) ?? s.summary} ${s.pros.join(" ")} ${s.cons.join(" ")}`)].join(" ")}
+      />
     </section>
 
     <RelatedServices services={relatedServices} />

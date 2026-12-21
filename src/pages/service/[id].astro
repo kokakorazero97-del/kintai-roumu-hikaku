@@ -5,6 +5,7 @@ import ConsultBanner from "../../components/ConsultBanner.astro";
 import CtaButton from "../../components/CtaButton.astro";
 import PreContractChecklist from "../../components/PreContractChecklist.astro";
 import ArticleLinks from "../../components/ArticleLinks.astro";
+import SceneIllustration from "../../components/SceneIllustration.astro";
 import RelatedServices from "../../components/RelatedServices.astro";
 import { pickRelatedFor } from "../../lib/monetization";
 import {
@@ -121,7 +122,11 @@ const specs: [string, string][] = [
       </div>
     </section>
 
+    <SceneIllustration slot="body" text={[s.summary, ...s.pros, ...s.cons].join(" ")} />
+
     <PreContractChecklist services={[s]} heading={`${s.name}の契約・サポート・連携`} showGeneral={false} />
+
+    <SceneIllustration slot="checklist" text={s.cons.join(" ")} />
 
     <section class="rounded-xl bg-white p-5 shadow-sm">
       <h2 class="mb-3 text-xl font-bold text-slate-900">{s.name}はこんな会社におすすめ</h2>
