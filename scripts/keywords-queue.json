@@ -259,14 +259,18 @@
     "keyword": "従業員10名以下 勤怠管理システム 無料プラン",
     "industry": "従業員10名以下",
     "condition": "無料プラン",
-    "status": "pending"
+    "status": "completed",
+    "slug": "small-business-free-kintai-comparison",
+    "completedAt": "2026-12-21T22:47:51.884Z"
   },
   {
     "id": "081",
     "keyword": "スタートアップ 勤怠管理システム 労務手続き電子化",
     "industry": "スタートアップ",
     "condition": "労務手続き電子化",
-    "status": "pending"
+    "status": "completed",
+    "slug": "startup-labor-automation-kintai",
+    "completedAt": "2026-12-21T22:48:10.348Z"
   },
   {
     "id": "085",
@@ -992,7 +996,9 @@
     "keyword": "給与計算 アウトソーシング 勤怠データの渡し方",
     "topic": "給与計算代行",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kyuyo-kisan-outsourcing-kintai-data",
+    "completedAt": "2026-12-21T22:48:04.965Z"
   },
   {
     "id": "228",
