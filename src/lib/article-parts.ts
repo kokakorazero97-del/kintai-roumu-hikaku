@@ -172,7 +172,15 @@ export const FLOW = {
 // ---------- 図解・アイキャッチ（og-image.ts・SceneIllustration.astro） ----------
 
 /** サイトのアクセント色（OGP 画像の装飾。イラストの色は site-ops/tools/gen-illustrations.mjs と同じ） */
-export const VISUAL = { accent: "#0d9488", accentLight: "#ccfbf1" };
+/** OGP・装飾の色（site-ops/DESIGN-SYSTEM.md の勤怠パレット。global.css の @theme と同じ値） */
+export const VISUAL = {
+  accent: "#0d9488",
+  accentLight: "#d4eae8",
+  brand: "#115e5c",
+  brandDark: "#173a40",
+  brandLight: "#eef6f6",
+  brandLight2: "#d4eae8",
+};
 
 /**
  * 記事に差し込むイラスト（public/images/illustrations/<file>.webp）。SceneIllustration が、差し込む場所（slot）と

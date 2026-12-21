@@ -48,7 +48,7 @@ const ogImage = ogPath ? new URL(ogPath, Astro.site).toString() : undefined;
     <meta name="google-site-verification" content="ySfaEqKTq6YYPnO2jtSIOJ8dElx7rcrwjqLNYY4Y7mM" />
     <slot name="head" />
   </head>
-  <body class="bg-slate-50 font-sans text-slate-800 antialiased">
+  <body class="bg-surface font-sans text-slate-800 antialiased">
     <div class="bg-slate-100 py-1 text-center text-[11px] text-slate-500">
       本サイトはアフィリエイト広告（PR）を利用しています
     </div>
@@ -58,7 +58,7 @@ const ogImage = ogPath ? new URL(ogPath, Astro.site).toString() : undefined;
           <span class="grid size-8 place-items-center rounded-lg bg-brand-700 text-xs text-white">勤怠</span>
           <span class="whitespace-nowrap text-sm max-[359px]:sr-only sm:text-lg">{SITE_SHORT_NAME}</span>
         </a>
-        <nav class="flex gap-3 whitespace-nowrap text-xs text-slate-600 sm:gap-4 sm:text-sm">
+        <nav class="flex gap-2.5 whitespace-nowrap text-xs text-slate-600 sm:gap-4 sm:text-sm">
           <a href="/#comparisons" class="hover:text-brand-700">業種別<span class="hidden sm:inline">比較</span></a>
           <a href="/vs/" class="hover:text-brand-700">2社比較</a>
           <a href="/guide/" class="hover:text-brand-700"><span class="hidden sm:inline">導入</span>ガイド</a>
