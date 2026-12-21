@@ -26,11 +26,20 @@ const el = (type: string, style: Record<string, unknown>, children?: unknown, ex
   type,
   props: { style, children, ...extra },
 });
+/**
+ * 大きく出すサービス名は読みがな・英字表記の括弧（例:「（ナッシュ）」「（first spoon）」）だけを外す。英字と括弧が続くと satori が途中で折り返せず、はみ出しやすいため。
+ * 漢字を含む括弧（例:「（ヘルシー御膳）」のような商品名・プラン名）は読みがなではないので残す
+ */
+const READING_PAREN = /（[\p{Script=Katakana}\p{Script=Hiragana}ー・ A-Za-z0-9!&.'-]+）/gu;
+const displayName = (name: string) => name.replace(READING_PAREN, " ").replace(/\s+/g, " ").trim() || name;
 const svgUri = (svg: string) => `data:image/svg+xml;base64,${Buffer.from(svg).toString("base64")}`;
 
-/** 文字数から、幅 width・maxLines 行に収まる最大の文字サイズを選ぶ（英数字は全角の約 0.55 文字分として数える） */
+/** 文字の幅の目安（全角 = 1）。英大文字は約 0.7、ほかの英数字・記号は約 0.55、空白は約 0.3 */
+const charUnits = (ch: string) => (/[A-Z]/.test(ch) ? 0.7 : ch === " " ? 0.3 : /[\x21-\x7e]/.test(ch) ? 0.55 : 1);
+
+/** 文字数から、幅 width・maxLines 行に収まる最大の文字サイズを選ぶ */
 export function fitSize(text: string, width: number, maxLines: number, sizes: number[]): { size: number; lines: number } {
-  const units = [...text].reduce((n, ch) => n + (/[\x20-\x7e]/.test(ch) ? 0.55 : 1), 0);
+  const units = [...text].reduce((n, ch) => n + charUnits(ch), 0);
   for (const size of sizes) {
     const perLine = Math.floor((width * 0.96) / size);
     const lines = Math.ceil(units / perLine);
@@ -72,7 +81,7 @@ function versus(input: Extract<OgInput, { type: "versus" }>): Node {
         display: "flex", alignItems: "center", justifyContent: "center", width: 470, height: 250, boxSizing: "border-box",
         padding: "0 36px", backgroundColor: "#ffffff", borderRadius: 28, border: `3px solid ${VISUAL.brandLight2}`,
       },
-      [textBlock(name, { width: 390, maxLines: 2, sizes: [64, 58, 52, 46, 40, 36, 32], color: VISUAL.brandDark, align: "center", lineHeight: 1.25 })],
+      [textBlock(displayName(name), { width: 390, maxLines: 2, sizes: [64, 58, 52, 46, 40, 36, 32], color: VISUAL.brandDark, align: "center", lineHeight: 1.25 })],
     );
   return el(
     "div",
@@ -216,7 +225,7 @@ function service(input: Extract<OgInput, { type: "service" }>): Node {
             el("div", { display: "flex", fontSize: 30, color: VISUAL.brand, backgroundColor: "#ffffff", padding: "6px 24px", borderRadius: 9999 }, "サービス詳細・料金まとめ"),
           ]),
           el("div", { display: "flex", marginTop: 30 }, [
-            textBlock(input.name, { width: 1072, maxLines: 2, sizes: [96, 86, 78, 70, 62, 56, 50, 44], color: "#ffffff", lineHeight: 1.2 }),
+            textBlock(displayName(input.name), { width: 1072, maxLines: 2, sizes: [96, 86, 78, 70, 62, 56, 50, 44], color: "#ffffff", lineHeight: 1.2 }),
           ]),
         ],
       ),
