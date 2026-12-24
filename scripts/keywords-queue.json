@@ -313,14 +313,18 @@
     "keyword": "歯科医院 勤怠管理システム 給与計算連携",
     "industry": "歯科医院",
     "condition": "給与計算連携",
-    "status": "pending"
+    "status": "completed",
+    "slug": "shika-kintai-kyuyo-renkei",
+    "completedAt": "2026-12-24T22:50:22.111Z"
   },
   {
     "id": "067",
     "keyword": "士業事務所 勤怠管理システム 給与計算連携",
     "industry": "士業事務所",
     "condition": "給与計算連携",
-    "status": "pending"
+    "status": "completed",
+    "slug": "sr-office-kintai-salary",
+    "completedAt": "2026-12-24T22:50:35.768Z"
   },
   {
     "id": "005",
@@ -1034,7 +1038,9 @@
     "keyword": "勤怠管理システム 打刻方法 比較 ICカード 顔認証 スマホ",
     "topic": "打刻方法の選び方",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-dakoku-method-comparison",
+    "completedAt": "2026-12-24T22:50:29.676Z"
   },
   {
     "id": "207",
