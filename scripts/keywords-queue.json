@@ -331,14 +331,18 @@
     "keyword": "飲食店 勤怠管理システム 打刻不正防止",
     "industry": "飲食店",
     "condition": "打刻不正防止",
-    "status": "pending"
+    "status": "completed",
+    "slug": "restaurant-attendance-fraud-prevention",
+    "completedAt": "2026-12-25T22:44:58.571Z"
   },
   {
     "id": "006",
     "keyword": "居酒屋 勤怠管理システム 深夜勤務管理",
     "industry": "居酒屋",
     "condition": "深夜勤務管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "izakaya-kintai-midnight",
+    "completedAt": "2026-12-25T22:45:17.839Z"
   },
   {
     "id": "007",
@@ -1048,7 +1052,9 @@
     "keyword": "勤怠管理システム 無料トライアル 確認ポイント",
     "topic": "無料トライアルの使い方",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-free-trial-check-points",
+    "completedAt": "2026-12-25T22:45:11.516Z"
   },
   {
     "id": "208",
