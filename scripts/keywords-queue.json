@@ -349,14 +349,18 @@
     "keyword": "居酒屋 勤怠管理システム シフト管理",
     "industry": "居酒屋",
     "condition": "シフト管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "izakaya-attendance-shift",
+    "completedAt": "2026-12-26T22:41:00.487Z"
   },
   {
     "id": "008",
     "keyword": "カフェ 勤怠管理システム シフト管理",
     "industry": "カフェ",
     "condition": "シフト管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "cafe-kintai-shift-system-compare",
+    "completedAt": "2026-12-26T22:41:22.102Z"
   },
   {
     "id": "009",
@@ -1062,7 +1066,9 @@
     "keyword": "シフト管理 Excel からシステムへ 切り替え",
     "topic": "シフト管理の移行",
     "subsidy": false,
-    "status": "pending"
+    "status": "completed",
+    "slug": "shift-management-excel-to-system",
+    "completedAt": "2026-12-26T22:41:06.698Z"
   },
   {
     "id": "209",
