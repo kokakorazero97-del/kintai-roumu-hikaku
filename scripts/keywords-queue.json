@@ -367,14 +367,18 @@
     "keyword": "カフェ 勤怠管理システム スマホ打刻",
     "industry": "カフェ",
     "condition": "スマホ打刻",
-    "status": "pending"
+    "status": "completed",
+    "slug": "cafe-kintai-smartphone-dakoku",
+    "completedAt": "2026-12-27T22:43:36.979Z"
   },
   {
     "id": "010",
     "keyword": "小売店 勤怠管理システム シフト管理",
     "industry": "小売店",
     "condition": "シフト管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "retail-shift-kintai",
+    "completedAt": "2026-12-27T22:43:47.769Z"
   },
   {
     "id": "011",
@@ -1076,7 +1080,9 @@
     "keyword": "有給休暇 管理 システム 年5日 取得 管理",
     "topic": "有休管理",
     "subsidy": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "yukyu-kanri-system-5days",
+    "completedAt": "2026-12-27T22:43:43.077Z"
   },
   {
     "id": "210",
