@@ -385,14 +385,18 @@
     "keyword": "小売店 勤怠管理システム 複数店舗管理",
     "industry": "小売店",
     "condition": "複数店舗管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "retail-multi-store-attendance",
+    "completedAt": "2026-12-28T22:49:22.383Z"
   },
   {
     "id": "012",
     "keyword": "小売店 勤怠管理システム ICカード打刻",
     "industry": "小売店",
     "condition": "ICカード打刻",
-    "status": "pending"
+    "status": "completed",
+    "slug": "retail-ic-card-attendance",
+    "completedAt": "2026-12-28T22:49:33.859Z"
   },
   {
     "id": "013",
@@ -1090,7 +1094,9 @@
     "keyword": "勤怠管理 客観的な記録 方法",
     "topic": "労働時間の記録",
     "subsidy": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "kintai-kokuteki-rokumu",
+    "completedAt": "2026-12-28T22:49:28.834Z"
   },
   {
     "id": "211",
