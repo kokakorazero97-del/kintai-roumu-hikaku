@@ -403,14 +403,18 @@
     "keyword": "コンビニ 勤怠管理システム 24時間シフト",
     "industry": "コンビニ",
     "condition": "24時間シフト",
-    "status": "pending"
+    "status": "pending",
+    "attempts": 1,
+    "lastError": "マスターデータに無い表現: 24時間"
   },
   {
     "id": "014",
     "keyword": "コンビニ 勤怠管理システム アルバイト勤怠",
     "industry": "コンビニ",
     "condition": "アルバイト勤怠",
-    "status": "pending"
+    "status": "completed",
+    "slug": "convenience-store-part-time-attendance",
+    "completedAt": "2026-12-29T22:43:43.075Z"
   },
   {
     "id": "016",
@@ -1104,7 +1108,9 @@
     "keyword": "業務改善助成金 勤怠管理システム 確認ポイント",
     "topic": "業務改善助成金",
     "subsidy": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "gyomukaizen-kintai-point",
+    "completedAt": "2026-12-29T22:43:37.895Z"
   },
   {
     "id": "212",
