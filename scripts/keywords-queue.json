@@ -404,7 +404,7 @@
     "industry": "コンビニ",
     "condition": "24時間シフト",
     "status": "pending",
-    "attempts": 1,
+    "attempts": 2,
     "lastError": "マスターデータに無い表現: 24時間"
   },
   {
@@ -421,7 +421,9 @@
     "keyword": "美容室 勤怠管理システム 歩合給管理",
     "industry": "美容室",
     "condition": "歩合給管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "hair-salon-kintai-commission",
+    "completedAt": "2026-12-30T22:47:42.484Z"
   },
   {
     "id": "017",
@@ -1118,7 +1120,9 @@
     "keyword": "IT導入補助金 勤怠管理システム 申請前の準備",
     "topic": "IT導入補助金",
     "subsidy": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "it-subsidy-kintai-junbi",
+    "completedAt": "2026-12-30T22:47:35.437Z"
   },
   {
     "id": "213",
