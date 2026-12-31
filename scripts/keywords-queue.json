@@ -403,8 +403,8 @@
     "keyword": "コンビニ 勤怠管理システム 24時間シフト",
     "industry": "コンビニ",
     "condition": "24時間シフト",
-    "status": "pending",
-    "attempts": 2,
+    "status": "failed",
+    "attempts": 3,
     "lastError": "マスターデータに無い表現: 24時間"
   },
   {
@@ -430,7 +430,9 @@
     "keyword": "美容室 勤怠管理システム シフト管理",
     "industry": "美容室",
     "condition": "シフト管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "hair-salon-shift-attendance",
+    "completedAt": "2026-12-31T22:45:25.876Z"
   },
   {
     "id": "018",
@@ -1130,7 +1132,9 @@
     "keyword": "働き方改革推進支援助成金 勤怠管理 確認ポイント",
     "topic": "働き方改革推進支援助成金",
     "subsidy": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "hatarakikata-joseikin-kintai-check",
+    "completedAt": "2026-12-31T22:45:21.199Z"
   },
   {
     "id": "214",
