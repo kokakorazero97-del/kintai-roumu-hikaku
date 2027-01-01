@@ -439,14 +439,18 @@
     "keyword": "ネイルサロン 勤怠管理システム 少人数",
     "industry": "ネイルサロン",
     "condition": "少人数",
-    "status": "pending"
+    "status": "completed",
+    "slug": "nail-salon-kintai-small",
+    "completedAt": "2027-01-01T22:42:33.813Z"
   },
   {
     "id": "019",
     "keyword": "エステサロン 勤怠管理システム シフト管理",
     "industry": "エステサロン",
     "condition": "シフト管理",
-    "status": "pending"
+    "status": "completed",
+    "slug": "esthetic-salon-kintai-shift",
+    "completedAt": "2027-01-01T22:42:44.077Z"
   },
   {
     "id": "020",
@@ -1142,7 +1146,9 @@
     "keyword": "残業上限規制 対応 勤怠管理 チェックリスト",
     "topic": "残業上限規制",
     "subsidy": true,
-    "status": "pending"
+    "status": "completed",
+    "slug": "overtime-limit-kintai-checklist",
+    "completedAt": "2027-01-01T22:42:39.239Z"
   },
   {
     "id": "215",
